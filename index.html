@@ -24,14 +24,10 @@
       --font-head: 'Orbitron', sans-serif;
       --font-body: 'Inter', sans-serif;
       --radius: 14px;
-      --pill-size: 56px;
+      --pill-size: 46px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background: var(--bg);
@@ -74,6 +70,7 @@
 
     h1, h2, h3, .brand { font-family: var(--font-head); letter-spacing: 0.04em; }
 
+    /* Compact Floating Timer Window */
     .floating-hud-wrapper {
       position: fixed;
       top: 10px;
@@ -83,7 +80,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       user-select: none;
     }
 
@@ -93,29 +90,23 @@
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #19202a, #040507 78%);
       border: 2px solid var(--green);
-      box-shadow:
-        0 0 0 2px rgba(0, 0, 0, 0.85),
-        0 0 16px rgba(0, 255, 136, 0.55),
-        inset 0 0 10px rgba(0, 255, 136, 0.25);
+      box-shadow: 0 0 14px rgba(0, 255, 136, 0.5);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      padding: 3px;
+      padding: 2px;
       transition: width 0.15s ease, height 0.15s ease, border-color 0.25s ease;
     }
 
     .circular-timer-orb.game-mode {
       border-color: var(--yellow);
-      box-shadow:
-        0 0 0 2px rgba(0, 0, 0, 0.9),
-        0 0 20px rgba(255, 215, 0, 0.65);
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.65);
     }
 
     .circular-timer-orb.low-time {
       border-color: var(--red);
-      box-shadow: 0 0 20px rgba(255, 59, 92, 0.75);
       animation: pulseWarn 0.8s infinite;
     }
 
@@ -130,7 +121,10 @@
       font-weight: 700;
       color: var(--yellow);
       line-height: 1;
-      margin-bottom: 1px;
+      max-width: 90%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .orb-time-text {
@@ -139,43 +133,22 @@
       font-size: calc(var(--pill-size) * 0.16);
       color: var(--green);
       line-height: 1.05;
-      text-align: center;
     }
 
     .circular-timer-orb.low-time .orb-time-text { color: var(--red); }
 
-    .orb-sub-dot {
-      width: calc(var(--pill-size) * 0.08);
-      height: calc(var(--pill-size) * 0.08);
-      border-radius: 50%;
-      background: var(--green);
-      margin-top: 2px;
-    }
-
     .orb-proxy-label {
       font-family: var(--font-head);
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       font-weight: 700;
       color: var(--yellow);
-      background: rgba(8, 10, 14, 0.9);
+      background: rgba(8, 10, 14, 0.92);
       border: 1px solid rgba(255, 215, 0, 0.3);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
-      letter-spacing: 0.03em;
     }
 
-    .orb-menu-pop {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(10, 13, 18, 0.95);
-      border: 1px solid rgba(0, 255, 136, 0.4);
-      border-radius: 999px;
-      padding: 4px 10px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
-    }
-
-    .orb-controls-bar {
+    .orb-menu-pop, .orb-controls-bar {
       display: flex;
       align-items: center;
       gap: 6px;
@@ -196,11 +169,7 @@
       cursor: pointer;
     }
 
-    .orb-slider {
-      width: 85px;
-      accent-color: var(--green);
-      cursor: pointer;
-    }
+    .orb-slider { width: 85px; accent-color: var(--green); cursor: pointer; }
 
     .orb-size-lbl {
       font-family: monospace;
@@ -232,54 +201,10 @@
       text-align: center;
     }
 
-    .warn-icon-ring {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 0.8rem;
-      border-radius: 50%;
-      background: var(--red-soft);
-      border: 2px solid var(--red);
-      color: var(--red);
-      font-size: 1.7rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .warn-title {
-      font-family: var(--font-head);
-      font-size: 1.2rem;
-      font-weight: 900;
-      color: var(--red);
-      margin-bottom: 0.6rem;
-    }
-
-    .warn-main-msg {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #fff;
-      background: rgba(255, 59, 92, 0.14);
-      border: 1px solid rgba(255, 59, 92, 0.38);
-      padding: 0.65rem 0.8rem;
-      border-radius: 10px;
-      margin-bottom: 0.5rem;
-    }
-
-    .warn-risk-sub {
-      font-family: var(--font-head);
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--red);
-      margin-bottom: 0.65rem;
-    }
-
-    .warn-seller-msg {
-      font-family: var(--font-head);
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--yellow);
-      margin-bottom: 1.15rem;
-    }
+    .warn-title { font-family: var(--font-head); font-size: 1.2rem; font-weight: 900; color: var(--red); margin-bottom: 0.6rem; }
+    .warn-main-msg { font-size: 0.98rem; font-weight: 700; color: #fff; background: rgba(255, 59, 92, 0.14); border: 1px solid rgba(255, 59, 92, 0.38); padding: 0.65rem 0.8rem; border-radius: 10px; margin-bottom: 0.5rem; }
+    .warn-risk-sub { font-family: var(--font-head); font-size: 0.82rem; font-weight: 800; color: var(--red); margin-bottom: 0.65rem; }
+    .warn-seller-msg { font-family: var(--font-head); font-size: 0.84rem; font-weight: 700; color: var(--yellow); margin-bottom: 1.15rem; }
 
     .card {
       background: var(--card);
@@ -325,27 +250,9 @@
       gap: 1.25rem;
     }
 
-    .login-box {
-      background: var(--box);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 1.1rem;
-    }
-
-    .login-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 0.65rem;
-    }
-
-    .key-lbl {
-      font-family: var(--font-head);
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--yellow);
-    }
+    .login-box { background: var(--box); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 1.1rem; }
+    .login-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 0.65rem; }
+    .key-lbl { font-family: var(--font-head); font-size: 0.82rem; font-weight: 800; color: var(--yellow); }
 
     .key-input {
       width: 100%;
@@ -360,37 +267,10 @@
       outline: none;
     }
 
-    .key-input:focus { border-color: var(--yellow); }
-
-    .rem-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin: 0.75rem 0 1rem;
-      font-size: 0.84rem;
-      color: var(--green);
-      flex-wrap: wrap;
-    }
-
-    .rem-check {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-
-    .rem-check input {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--green);
-      cursor: pointer;
-    }
-
-    .login-btn-row {
-      display: flex;
-      gap: 10px;
-    }
+    .rem-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0.75rem 0 1rem; font-size: 0.84rem; color: var(--green); }
+    .rem-check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+    .rem-check input { width: 16px; height: 16px; accent-color: var(--green); cursor: pointer; }
+    .login-btn-row { display: flex; gap: 10px; }
 
     .btn {
       display: inline-flex;
@@ -410,104 +290,26 @@
     .btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn-block { width: 100%; }
     .btn-sm { padding: 0.42rem 0.72rem; font-size: 0.7rem; }
+    .btn-verify { flex: 1; background: var(--orange); color: #fff; }
+    .btn-close-key { background: var(--red); color: #fff; min-width: 105px; }
+    .btn-green { background: var(--green); color: #040805; }
+    .btn-yellow { background: var(--yellow); color: #090800; }
+    .btn-outline-y { background: var(--yellow-soft); border-color: rgba(255, 215, 0, 0.4); color: var(--yellow); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.06); border-color: var(--border); color: var(--text); }
+    .btn-danger { background: var(--red-soft); border-color: rgba(255, 59, 92, 0.4); color: var(--red); }
 
-    .btn-verify {
-      flex: 1;
-      background: var(--orange);
-      color: #fff;
-    }
-
-    .btn-close-key {
-      background: var(--red);
-      color: #fff;
-      min-width: 105px;
-    }
-
-    .btn-green {
-      background: var(--green);
-      color: #040805;
-      box-shadow: 0 0 18px rgba(0, 255, 136, 0.25);
-    }
-
-    .btn-yellow {
-      background: var(--yellow);
-      color: #090800;
-      box-shadow: 0 0 18px rgba(255, 215, 0, 0.25);
-    }
-
-    .btn-outline-y {
-      background: var(--yellow-soft);
-      border-color: rgba(255, 215, 0, 0.4);
-      color: var(--yellow);
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: var(--border);
-      color: var(--text);
-    }
-
-    .btn-danger {
-      background: var(--red-soft);
-      border-color: rgba(255, 59, 92, 0.4);
-      color: var(--red);
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 0.25rem 0.6rem;
-      border-radius: 6px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
+    .badge { display: inline-block; padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
     .b-green { background: var(--green-soft); color: var(--green); border: 1px solid rgba(0, 255, 136, 0.35); }
     .b-yellow { background: var(--yellow-soft); color: var(--yellow); border: 1px solid rgba(255, 215, 0, 0.35); }
     .b-red { background: var(--red-soft); color: var(--red); border: 1px solid rgba(255, 59, 92, 0.35); }
     .b-muted { background: rgba(255, 255, 255, 0.08); color: var(--muted); }
 
-    .cd-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.75rem;
-      margin: 1rem 0 0;
-    }
-
-    .cd-box {
-      background: rgba(7, 9, 13, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.95rem 0.4rem;
-      text-align: center;
-    }
-
-    .cd-box.active-sec {
-      border-color: rgba(0, 255, 136, 0.45);
-      background: rgba(0, 255, 136, 0.06);
-    }
-
-    .cd-val {
-      font-family: var(--font-head);
-      font-size: 1.7rem;
-      font-weight: 900;
-      color: var(--green);
-      display: block;
-    }
-
-    .cd-lbl {
-      font-size: 0.68rem;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-    }
-
-    .proxy-footer-tag {
-      margin-top: 0.75rem;
-      text-align: center;
-      font-family: var(--font-head);
-      font-size: 0.75rem;
-      color: var(--yellow);
-      letter-spacing: 0.04em;
-    }
+    .cd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin: 1rem 0 0; }
+    .cd-box { background: rgba(7, 9, 13, 0.9); border: 1px solid var(--border); border-radius: 12px; padding: 0.95rem 0.4rem; text-align: center; }
+    .cd-box.active-sec { border-color: rgba(0, 255, 136, 0.45); background: rgba(0, 255, 136, 0.06); }
+    .cd-val { font-family: var(--font-head); font-size: 1.7rem; font-weight: 900; color: var(--green); display: block; }
+    .cd-lbl { font-size: 0.68rem; color: var(--muted); letter-spacing: 0.08em; }
+    .proxy-footer-tag { margin-top: 0.75rem; text-align: center; font-family: var(--font-head); font-size: 0.75rem; color: var(--yellow); }
 
     .vpn-bar {
       display: flex;
@@ -522,21 +324,10 @@
       margin-bottom: 1rem;
     }
 
-    .vpn-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-
-    .vpn-title-row {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-    }
+    .vpn-meta { display: flex; flex-direction: column; gap: 0.2rem; }
+    .vpn-title-row { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
 
     .launcher-card { position: relative; overflow: hidden; }
-
     .lock-layer {
       position: absolute;
       inset: 0;
@@ -579,46 +370,20 @@
       justify-content: space-between;
       gap: 0.75rem;
       cursor: pointer;
-      transition: border-color 0.2s ease;
     }
 
-    .game-box.selected {
-      border-color: var(--green);
-      box-shadow: 0 0 16px rgba(0, 255, 136, 0.18);
-    }
+    .game-box.selected { border-color: var(--green); box-shadow: 0 0 16px rgba(0, 255, 136, 0.18); }
 
-    .msg-box {
-      margin-top: 1rem;
-      padding: 0.8rem 1rem;
-      border-radius: 10px;
-      font-size: 0.86rem;
-    }
+    .msg-box { margin-top: 1rem; padding: 0.8rem 1rem; border-radius: 10px; font-size: 0.86rem; }
     .msg-ok { background: var(--green-soft); border: 1px solid var(--green); color: var(--green); }
     .msg-err { background: var(--red-soft); border: 1px solid var(--red); color: #ff99aa; }
     .msg-warn { background: var(--yellow-soft); border: 1px solid var(--yellow); color: var(--yellow); }
 
-    .toast-wrap {
-      position: fixed;
-      bottom: 1rem;
-      right: 1rem;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-    .toast {
-      background: #12161d;
-      border-left: 4px solid var(--green);
-      padding: 0.75rem 1rem;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
-    }
+    .toast-wrap { position: fixed; bottom: 1rem; right: 1rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.5rem; }
+    .toast { background: #12161d; border-left: 4px solid var(--green); padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.84rem; }
     .toast.err { border-left-color: var(--red); }
 
-    @media (max-width: 560px) {
-      .cd-grid { grid-template-columns: repeat(2, 1fr); }
-    }
+    @media (max-width: 560px) { .cd-grid { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
 <body>
@@ -637,7 +402,6 @@
     >
       <span id="orb-game-tag" class="orb-tag-mini hidden">APP</span>
       <span id="orb-time-text" class="orb-time-text">00:00:00</span>
-      <span class="orb-sub-dot"></span>
     </div>
 
     <div class="orb-proxy-label">vpn proxy by salaar</div>
@@ -649,15 +413,14 @@
 
     <div id="orb-controls-bar" class="orb-controls-bar hidden">
       <button type="button" class="orb-ctrl-btn" onclick="stepOrbSize(-4)">-</button>
-      <input id="orb-size-slider" class="orb-slider" type="range" min="28" max="76" value="56" oninput="setOrbSize(this.value)" />
+      <input id="orb-size-slider" class="orb-slider" type="range" min="28" max="76" value="46" oninput="setOrbSize(this.value)" />
       <button type="button" class="orb-ctrl-btn" onclick="stepOrbSize(4)">+</button>
-      <span id="orb-size-lbl" class="orb-size-lbl">56px</span>
+      <span id="orb-size-lbl" class="orb-size-lbl">46px</span>
     </div>
   </div>
 
   <div id="expiry-warning-modal" class="expiry-modal-backdrop hidden">
     <div class="expiry-modal-box">
-      <div class="warn-icon-ring">&#9888;</div>
       <div class="warn-title">WARNING</div>
       <div class="warn-main-msg">Don't use ban risk</div>
       <div class="warn-risk-sub">Ban risk</div>
@@ -670,7 +433,6 @@
 
   <header class="card topbar">
     <div class="brand">9X PANEL MIG FF <span>V3</span></div>
-
     <select id="lang-select" class="lang-select" aria-label="Select Language" onchange="setLanguage(this.value)">
       <option value="en" selected>English</option>
       <option value="hi">Hindi (हिन्दी)</option>
@@ -699,13 +461,7 @@
           <span id="device-tag" class="muted" style="font-family:monospace; font-size:0.75rem;"></span>
         </div>
 
-        <input
-          id="user-key-input"
-          class="key-input"
-          type="text"
-          placeholder="ENTER KEY HERE (e.g. VIP-1DAY-9X2A)"
-          autocomplete="off"
-        />
+        <input id="user-key-input" class="key-input" type="text" placeholder="ENTER KEY HERE (e.g. VIP-1DAY-9X2A)" autocomplete="off" />
 
         <div class="rem-row">
           <label class="rem-check">
@@ -736,22 +492,10 @@
       </div>
 
       <div class="cd-grid">
-        <div class="cd-box">
-          <span id="cd-d" class="cd-val">00</span>
-          <span id="t-cd-days" class="cd-lbl">DAYS</span>
-        </div>
-        <div class="cd-box">
-          <span id="cd-h" class="cd-val">00</span>
-          <span id="t-cd-hours" class="cd-lbl">HOURS</span>
-        </div>
-        <div class="cd-box">
-          <span id="cd-m" class="cd-val">00</span>
-          <span id="t-cd-mins" class="cd-lbl">MINUTES</span>
-        </div>
-        <div class="cd-box active-sec">
-          <span id="cd-s" class="cd-val">00</span>
-          <span id="t-cd-secs" class="cd-lbl">SECONDS</span>
-        </div>
+        <div class="cd-box"><span id="cd-d" class="cd-val">00</span><span id="t-cd-days" class="cd-lbl">DAYS</span></div>
+        <div class="cd-box"><span id="cd-h" class="cd-val">00</span><span id="t-cd-hours" class="cd-lbl">HOURS</span></div>
+        <div class="cd-box"><span id="cd-m" class="cd-val">00</span><span id="t-cd-mins" class="cd-lbl">MINUTES</span></div>
+        <div class="cd-box active-sec"><span id="cd-s" class="cd-val">00</span><span id="t-cd-secs" class="cd-lbl">SECONDS</span></div>
       </div>
 
       <div class="proxy-footer-tag">vpn proxy by salaar</div>
@@ -760,9 +504,8 @@
     <section id="launcher-card" class="card launcher-card">
       <div id="launcher-lock" class="lock-layer">
         <div>
-          <div style="font-size:2rem; margin-bottom:0.4rem;">&#128274;</div>
           <h3 id="t-lock-title" class="text-yellow">LAUNCHER LOCKED</h3>
-          <p id="t-lock-desc" class="muted" style="margin-top:0.3rem;">Verify a valid key first to load games/apps and connect VPN.</p>
+          <p id="t-lock-desc" class="muted" style="margin-top:0.3rem;">Verify a valid key first to load device games/apps and connect VPN.</p>
         </div>
       </div>
 
@@ -791,9 +534,7 @@
         </div>
         <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
           <button id="vpn-toggle-btn" class="btn btn-yellow" disabled onclick="toggleVpnConnection()">CONNECT VPN</button>
-          <button id="open-selected-game-btn" class="btn btn-green" disabled onclick="openSelectedGame()">
-            OPEN SELECTED
-          </button>
+          <button id="open-selected-game-btn" class="btn btn-green" disabled onclick="openSelectedGame()">OPEN SELECTED</button>
         </div>
       </div>
 
@@ -831,28 +572,25 @@
     let unsubscribeSession = null;
     let vpnConnected = false;
     let currentLang = "en";
-    let currentOrbSize = 56;
+    let currentOrbSize = 46;
     let orbClickTimer = null;
     let selectedGame = null;
     let installedGamesList = [];
 
     function setOrbSize(px) {
-      const clamped = Math.min(76, Math.max(28, Number(px) || 56));
+      const clamped = Math.min(76, Math.max(28, Number(px) || 46));
       currentOrbSize = clamped;
       document.documentElement.style.setProperty("--pill-size", `${clamped}px`);
       const slider = document.getElementById("orb-size-slider");
       const lbl = document.getElementById("orb-size-lbl");
       if (slider) slider.value = clamped;
       if (lbl) lbl.textContent = `${clamped}px`;
-
       if (window.AndroidOverlay && typeof window.AndroidOverlay.setSize === "function") {
         window.AndroidOverlay.setSize(clamped);
       }
     }
 
-    function stepOrbSize(delta) {
-      setOrbSize(currentOrbSize + delta);
-    }
+    function stepOrbSize(delta) { setOrbSize(currentOrbSize + delta); }
 
     function toggleOrbControls() {
       const bar = document.getElementById("orb-controls-bar");
@@ -868,10 +606,7 @@
     }
 
     function handleOrbDoubleTap() {
-      if (orbClickTimer) {
-        clearTimeout(orbClickTimer);
-        orbClickTimer = null;
-      }
+      if (orbClickTimer) { clearTimeout(orbClickTimer); orbClickTimer = null; }
       document.getElementById("orb-bypass-pop").classList.add("hidden");
       toggleOrbControls();
     }
@@ -907,9 +642,7 @@
       const h = Math.floor((totalSec % 86400) / 3600);
       const m = Math.floor((totalSec % 3600) / 60);
       const s = totalSec % 60;
-      if (d > 0) {
-        return `${d}d ${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-      }
+      if (d > 0) return `${d}d ${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
       return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
 
@@ -925,26 +658,18 @@
         closeBtn: "CLOSE",
         activeBadge: "ACTIVE LICENSE",
         expiresAtLbl: "EXPIRES AT",
-        days: "DAYS",
-        hours: "HOURS",
-        mins: "MINUTES",
-        secs: "SECONDS",
+        days: "DAYS", hours: "HOURS", mins: "MINUTES", secs: "SECONDS",
         lockTitle: "LAUNCHER LOCKED",
-        lockDesc: "Verify a valid key first to load games/apps and connect VPN.",
+        lockDesc: "Verify a valid key first to load device games/apps and connect VPN.",
         launcherHeading: "SELECT GAMES",
         selectGamesBtn: "SELECT GAMES",
         vpnLabel: "CONNECT VPN",
-        vpnDisconnected: "DISCONNECTED",
-        vpnConnecting: "CONNECTING...",
-        vpnConnected: "CONNECTED",
-        vpnConnectBtn: "CONNECT VPN",
-        vpnDisconnectBtn: "DISCONNECT VPN",
+        vpnDisconnected: "DISCONNECTED", vpnConnecting: "CONNECTING...", vpnConnected: "CONNECTED",
+        vpnConnectBtn: "CONNECT VPN", vpnDisconnectBtn: "DISCONNECT VPN",
         vpnSubOff: "Connect VPN ke baad selected game/app open hoga",
         vpnSubOn: "VPN Connected — Ready to open selected game/app",
         openSelectedBtn: "OPEN SELECTED",
-        archLbl: "ARCH",
-        devLbl: "DEVICE",
-        selLbl: "SELECTED",
+        archLbl: "ARCH", devLbl: "DEVICE", selLbl: "SELECTED",
         keyActivatedMsg: "Key verified! Timer started — tap SELECT GAMES.",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       },
@@ -959,26 +684,18 @@
         closeBtn: "बंद करें",
         activeBadge: "एक्टिव लाइसेंस",
         expiresAtLbl: "समाप्ति समय",
-        days: "दिन",
-        hours: "घंटे",
-        mins: "मिनट",
-        secs: "सेकंड",
+        days: "दिन", hours: "घंटे", mins: "मिनट", secs: "सेकंड",
         lockTitle: "लॉन्चर लॉक है",
-        lockDesc: "गेम/ऐप्स लोड करने और VPN कनेक्ट करने के लिए पहले वैध की वेरीफाई करें।",
+        lockDesc: "डिवाइस के गेम/ऐप्स लोड करने और VPN कनेक्ट करने के लिए पहले की वेरीफाई करें।",
         launcherHeading: "गेम चुनें",
         selectGamesBtn: "गेम चुनें",
         vpnLabel: "वीपीएन कनेक्ट करें",
-        vpnDisconnected: "डिस्कनेक्टेड",
-        vpnConnecting: "कनेक्ट हो रहा है...",
-        vpnConnected: "कनेक्टेड",
-        vpnConnectBtn: "वीपीएन कनेक्ट करें",
-        vpnDisconnectBtn: "वीपीएन डिस्कनेक्ट करें",
+        vpnDisconnected: "डिस्कनेक्टेड", vpnConnecting: "कनेक्ट हो रहा है...", vpnConnected: "कनेक्टेड",
+        vpnConnectBtn: "वीपीएन कनेक्ट करें", vpnDisconnectBtn: "वीपीएन डिस्कनेक्ट करें",
         vpnSubOff: "VPN कनेक्ट करने के बाद चुना गया गेम/ऐप खुलेगा",
         vpnSubOn: "VPN कनेक्टेड — चुना गया गेम/ऐप खोलने के लिए तैयार",
         openSelectedBtn: "चुना गया खोलें",
-        archLbl: "आर्किटेक्चर",
-        devLbl: "डिवाइस",
-        selLbl: "चुना गया",
+        archLbl: "आर्किटेक्चर", devLbl: "डिवाइस", selLbl: "चुना गया",
         keyActivatedMsg: "की वेरीफाई हो गई! टाइमर शुरू — गेम चुनें।",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       },
@@ -993,68 +710,42 @@
         closeBtn: "CLOSE",
         activeBadge: "ACTIVE LICENSE",
         expiresAtLbl: "EXPIRES AT",
-        days: "DAYS",
-        hours: "HOURS",
-        mins: "MINUTES",
-        secs: "SECONDS",
+        days: "DAYS", hours: "HOURS", mins: "MINUTES", secs: "SECONDS",
         lockTitle: "LAUNCHER LOCKED",
-        lockDesc: "Games/apps load aur VPN connect karne ke liye pehle valid key verify karein.",
+        lockDesc: "Device games/apps load aur VPN connect karne ke liye pehle key verify karein.",
         launcherHeading: "SELECT GAMES",
         selectGamesBtn: "SELECT GAMES",
         vpnLabel: "CONNECT VPN",
-        vpnDisconnected: "DISCONNECTED",
-        vpnConnecting: "CONNECTING...",
-        vpnConnected: "CONNECTED",
-        vpnConnectBtn: "CONNECT VPN",
-        vpnDisconnectBtn: "DISCONNECT VPN",
+        vpnDisconnected: "DISCONNECTED", vpnConnecting: "CONNECTING...", vpnConnected: "CONNECTED",
+        vpnConnectBtn: "CONNECT VPN", vpnDisconnectBtn: "DISCONNECT VPN",
         vpnSubOff: "Connect VPN ke baad selected game/app open hoga",
         vpnSubOn: "VPN Connected — Selected game/app open karne ke liye ready",
         openSelectedBtn: "OPEN SELECTED",
-        archLbl: "ARCH",
-        devLbl: "DEVICE",
-        selLbl: "SELECTED",
+        archLbl: "ARCH", devLbl: "DEVICE", selLbl: "SELECTED",
         keyActivatedMsg: "Key verified! Timer chal gaya — SELECT GAMES dabao.",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       }
     };
 
-    function t(key) {
-      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
-    }
+    function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key; }
 
     function setLanguage(lang) {
       currentLang = I18N[lang] ? lang : "en";
       document.getElementById("lang-select").value = currentLang;
-
       const mapText = {
-        "t-expired-title": "expiredTitle",
-        "t-expired-desc": "expiredDesc",
-        "t-act-heading": "actHeading",
-        "t-act-sub": "actSub",
-        "t-rem-key": "remKey",
-        "activate-btn": "activateBtn",
-        "close-login-btn": "closeBtn",
-        "t-active-badge": "activeBadge",
-        "t-expires-at-lbl": "expiresAtLbl",
-        "t-cd-days": "days",
-        "t-cd-hours": "hours",
-        "t-cd-mins": "mins",
-        "t-cd-secs": "secs",
-        "t-lock-title": "lockTitle",
-        "t-lock-desc": "lockDesc",
-        "t-launcher-heading": "launcherHeading",
-        "select-games-btn": "selectGamesBtn",
-        "t-vpn-label": "vpnLabel",
-        "t-arch-lbl": "archLbl",
-        "t-dev-lbl": "devLbl",
-        "t-sel-lbl": "selLbl"
+        "t-expired-title": "expiredTitle", "t-expired-desc": "expiredDesc",
+        "t-act-heading": "actHeading", "t-act-sub": "actSub", "t-rem-key": "remKey",
+        "activate-btn": "activateBtn", "close-login-btn": "closeBtn",
+        "t-active-badge": "activeBadge", "t-expires-at-lbl": "expiresAtLbl",
+        "t-cd-days": "days", "t-cd-hours": "hours", "t-cd-mins": "mins", "t-cd-secs": "secs",
+        "t-lock-title": "lockTitle", "t-lock-desc": "lockDesc",
+        "t-launcher-heading": "launcherHeading", "select-games-btn": "selectGamesBtn",
+        "t-vpn-label": "vpnLabel", "t-arch-lbl": "archLbl", "t-dev-lbl": "devLbl", "t-sel-lbl": "selLbl"
       };
-
       Object.keys(mapText).forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.textContent = t(mapText[id]);
       });
-
       document.getElementById("user-key-input").placeholder = t("keyPlaceholder");
       updateVpnUi();
       updateOpenSelectedButtonLabel();
@@ -1063,11 +754,9 @@
     function updateOpenSelectedButtonLabel() {
       const btn = document.getElementById("open-selected-game-btn");
       if (!btn) return;
-      if (selectedGame && selectedGame.title) {
-        btn.textContent = `OPEN ${selectedGame.title.toUpperCase()}`;
-      } else {
-        btn.textContent = t("openSelectedBtn");
-      }
+      btn.textContent = (selectedGame && selectedGame.title)
+        ? `OPEN ${selectedGame.title.toUpperCase()}`
+        : t("openSelectedBtn");
     }
 
     function loadDeviceGames() {
@@ -1076,31 +765,34 @@
         if (window.AndroidApp && typeof window.AndroidApp.getInstalledGames === "function") {
           const raw = window.AndroidApp.getInstalledGames();
           const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
-          if (Array.isArray(parsed) && parsed.length > 0) {
+          if (Array.isArray(parsed)) {
             list = parsed;
           }
         }
       } catch (e) {}
 
-      if (list.length === 0) {
-        list = [
-          { title: "Free Fire MAX", pkg: "com.dts.freefiremax" },
-          { title: "Free Fire", pkg: "com.dts.freefireth" },
-          { title: "Subway Surfers", pkg: "com.kiloo.subwaysurf" }
-        ];
-      }
-
       installedGamesList = list;
       renderDeviceGames(list);
+
       if (list.length > 0) {
         selectGameItem(list[0], 0);
+        toast(`${list.length} device app(s) loaded`);
+      } else {
+        selectedGame = null;
+        document.getElementById("selected-game-txt").textContent = "None";
+        document.getElementById("open-selected-game-btn").disabled = true;
+        toast("AndroidApp.getInstalledGames bridge connect karein taaki device ke apps load hon", true);
       }
-      toast(`${list.length} app(s) loaded`);
     }
 
     function renderDeviceGames(list) {
       const grid = document.getElementById("device-games-grid");
       if (!grid) return;
+
+      if (!list || list.length === 0) {
+        grid.innerHTML = `<div class="muted">No device apps loaded. Connect AndroidApp.getInstalledGames() bridge to load installed games &amp; apps.</div>`;
+        return;
+      }
 
       grid.innerHTML = list.map((g, idx) => `
         <div id="game-card-${idx}" class="game-box ${selectedGame && selectedGame.pkg === g.pkg ? "selected" : ""}" onclick='selectGameItem(${JSON.stringify(g)}, ${idx})'>
@@ -1118,9 +810,7 @@
     function selectGameItem(gameObj, idx) {
       selectedGame = gameObj;
       document.getElementById("selected-game-txt").textContent = gameObj.title;
-      document.querySelectorAll(".game-box").forEach((el, i) => {
-        el.classList.toggle("selected", i === idx);
-      });
+      document.querySelectorAll(".game-box").forEach((el, i) => el.classList.toggle("selected", i === idx));
       document.getElementById("open-selected-game-btn").disabled = !currentExpiresAtMs;
       updateOpenSelectedButtonLabel();
     }
@@ -1172,14 +862,8 @@
         if (OFFICIAL_VPN_API.enabled && OFFICIAL_VPN_API.endpoint) {
           const res = await fetch(OFFICIAL_VPN_API.endpoint, {
             method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Authorization": `Bearer ${OFFICIAL_VPN_API.apiKey}`
-            },
-            body: JSON.stringify({
-              action: targetConnect ? "connect" : "disconnect",
-              packageName: selectedGame ? selectedGame.pkg : ""
-            })
+            headers: { "Content-Type": "application/json", "Authorization": `Bearer ${OFFICIAL_VPN_API.apiKey}` },
+            body: JSON.stringify({ action: targetConnect ? "connect" : "disconnect", packageName: selectedGame ? selectedGame.pkg : "" })
           });
           if (!res.ok) throw new Error("VPN API request failed");
         } else {
@@ -1233,16 +917,8 @@
         return;
       }
 
-      const isAndroid = /Android/i.test(navigator.userAgent || "");
-      if (!isAndroid) {
-        msg.className = "msg-box msg-warn";
-        msg.textContent = `${title} (${pkgName}) can only be launched on an Android device.`;
-        return;
-      }
-
-      msg.className = "msg-box msg-ok";
-      msg.textContent = `Opening ${title} (${pkgName})...`;
-      window.location.href = `intent://#Intent;package=${pkgName};scheme=android-app;end`;
+      msg.className = "msg-box msg-warn";
+      msg.textContent = `Add AndroidApp.launchPackage("${pkgName}") in WebView bridge to launch installed apps directly.`;
     }
 
     function toast(msg, isErr = false) {
@@ -1257,12 +933,8 @@
     function durationToMs(val, unit) {
       const n = Number(val);
       const map = {
-        seconds: 1000,
-        minutes: 60 * 1000,
-        hours: 3600 * 1000,
-        days: 86400 * 1000,
-        months: 30 * 86400 * 1000,
-        years: 365 * 86400 * 1000
+        seconds: 1000, minutes: 60 * 1000, hours: 3600 * 1000,
+        days: 86400 * 1000, months: 30 * 86400 * 1000, years: 365 * 86400 * 1000
       };
       return n * (map[unit] || 86400 * 1000);
     }
@@ -1278,11 +950,8 @@
     (function initDeviceAndSavedKey() {
       const ua = navigator.userAgent || "";
       let arch = "64-BIT / Standard";
-      if (/arm64|aarch64|x86_64|Win64|WOW64/i.test(ua)) {
-        arch = "64-BIT";
-      } else if (/armv7|i686|i386/i.test(ua)) {
-        arch = "32-BIT";
-      }
+      if (/arm64|aarch64|x86_64|Win64|WOW64/i.test(ua)) arch = "64-BIT";
+      else if (/armv7|i686|i386/i.test(ua)) arch = "32-BIT";
 
       if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
         navigator.userAgentData.getHighEntropyValues(["bitness"]).then((h) => {
@@ -1383,20 +1052,12 @@
 
         await db.runTransaction(async (tx) => {
           const snap = await tx.get(keyRef);
-          if (!snap.exists) {
-            throw new Error("Invalid Key: Key does not exist.");
-          }
+          if (!snap.exists) throw new Error("Invalid Key: Key does not exist.");
 
           const k = snap.data();
-          if (k.status === "DISABLED") {
-            throw new Error("This key has been disabled.");
-          }
-          if (k.status === "EXPIRED") {
-            throw new Error("This key has already expired.");
-          }
-          if (k.status !== "UNUSED" || k.activatedAt !== null) {
-            throw new Error("This key has already been used.");
-          }
+          if (k.status === "DISABLED") throw new Error("This key has been disabled.");
+          if (k.status === "EXPIRED") throw new Error("This key has already expired.");
+          if (k.status !== "UNUSED" || k.activatedAt !== null) throw new Error("This key has already been used.");
 
           const nowTs = firebase.firestore.Timestamp.now();
           const durMs = Number(k.durationMs) || durationToMs(k.durationVal || 1, k.durationUnit || "days");
@@ -1422,9 +1083,7 @@
           tx.set(db.collection("user_sessions").doc(currentSessionUid), activatedPayload);
         });
 
-        if (activatedPayload) {
-          unlockLauncher(activatedPayload, computedExpMs);
-        }
+        if (activatedPayload) unlockLauncher(activatedPayload, computedExpMs);
 
         fb.textContent = t("keyActivatedMsg");
         fb.className = "msg-box msg-ok";
@@ -1527,12 +1186,8 @@
         document.getElementById("cd-m").textContent = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
         document.getElementById("cd-s").textContent = String(totalSec % 60).padStart(2, "0");
 
-        if (orbTxtEl) {
-          orbTxtEl.textContent = formatExactKeyOrbTime(diff);
-        }
-        if (orbEl) {
-          orbEl.classList.toggle("low-time", totalSec <= 10);
-        }
+        if (orbTxtEl) orbTxtEl.textContent = formatExactKeyOrbTime(diff);
+        if (orbEl) orbEl.classList.toggle("low-time", totalSec <= 10);
       };
 
       tick();
@@ -1541,12 +1196,8 @@
 
     async function markExpired(keyCode, uid) {
       try {
-        if (keyCode) {
-          await db.collection("keys").doc(keyCode).update({ status: "EXPIRED" }).catch(() => {});
-        }
-        if (uid) {
-          await db.collection("user_sessions").doc(uid).update({ status: "EXPIRED" }).catch(() => {});
-        }
+        if (keyCode) await db.collection("keys").doc(keyCode).update({ status: "EXPIRED" }).catch(() => {});
+        if (uid) await db.collection("user_sessions").doc(uid).update({ status: "EXPIRED" }).catch(() => {});
       } catch (e) {}
     }
   </script>
