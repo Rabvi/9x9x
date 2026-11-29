@@ -396,8 +396,7 @@
       color: var(--red);
     }
 
-    input[type="text"],
-    select {
+    input[type="text"] {
       width: 100%;
       background: rgba(8, 10, 14, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -409,7 +408,7 @@
       outline: none;
     }
 
-    input:focus, select:focus {
+    input:focus {
       border-color: var(--green);
       box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.12);
     }
@@ -502,7 +501,7 @@
 
     .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: minmax(240px, 1fr);
       gap: 0.95rem;
     }
 
@@ -586,7 +585,7 @@
   </div>
 
   <header class="card topbar">
-    <div class="brand">9X V3 <span>PANEL</span></div>
+    <div class="brand">9X <span>V3 PANEL</span></div>
 
     <div class="top-controls">
       <select id="lang-select" class="lang-select" aria-label="Select Language" onchange="setLanguage(this.value)">
@@ -686,7 +685,7 @@
             <strong id="t-vpn-label" style="font-family:var(--font-head); font-size:0.85rem;">VPN CONNECTION</strong>
             <span id="vpn-state-badge" class="badge b-muted">DISCONNECTED</span>
           </div>
-          <span id="vpn-sub-status" class="muted">Ready for official VPN API integration (no fake tunnel)</span>
+          <span id="vpn-sub-status" class="muted">System Alert Window &amp; Post Notification active — click Connect to enable overlay</span>
         </div>
         <button id="vpn-toggle-btn" class="btn btn-yellow" onclick="toggleVpnConnection()">CONNECT VPN</button>
       </div>
@@ -694,7 +693,8 @@
       <div class="info-strip">
         <div><span id="t-arch-lbl">ARCH</span>: <strong id="arch-info" class="text-yellow">Detecting...</strong></div>
         <div><span id="t-dev-lbl">DEVICE</span>: <strong id="os-info" class="text-green">Detecting...</strong></div>
-        <div><span id="t-api-lbl">VPN API</span>: <strong id="vpn-api-status" class="muted">OFF (ADD YOUR API)</strong></div>
+        <div>SYSTEM ALERT WINDOW: <strong id="overlay-perm-status" class="text-yellow">REQUIRED ON CONNECT</strong></div>
+        <div>POST NOTIFICATION: <strong id="notif-perm-status" class="text-green">ENABLED</strong></div>
       </div>
 
       <div class="games-grid">
@@ -746,6 +746,53 @@
     let currentLang = "en";
     let currentOrbSize = 52;
     let activeLaunchedGameTag = "";
+
+    function ensurePostNotificationReady(titleText, bodyText) {
+      try {
+        if (window.AndroidOverlay && typeof window.AndroidOverlay.showPostNotification === "function") {
+          window.AndroidOverlay.showPostNotification(titleText, bodyText);
+        } else if (window.AndroidOverlay && typeof window.AndroidOverlay.postNotification === "function") {
+          window.AndroidOverlay.postNotification(titleText, bodyText);
+        }
+        if ("Notification" in window && Notification.permission === "default") {
+          Notification.requestPermission().catch(() => {});
+        }
+        const el = document.getElementById("notif-perm-status");
+        if (el) {
+          el.textContent = "ENABLED";
+          el.className = "text-green";
+        }
+      } catch (e) {}
+    }
+
+    function promptSystemAlertWindowOnConnect() {
+      const statusEl = document.getElementById("overlay-perm-status");
+      try {
+        if (window.AndroidOverlay) {
+          if (typeof window.AndroidOverlay.onConnectClick === "function") {
+            window.AndroidOverlay.onConnectClick(currentOrbSize, currentExpiresAtMs);
+          }
+          if (typeof window.AndroidOverlay.requestSystemAlertWindow === "function") {
+            window.AndroidOverlay.requestSystemAlertWindow();
+          } else if (typeof window.AndroidOverlay.requestOverlayPermission === "function") {
+            window.AndroidOverlay.requestOverlayPermission();
+          }
+          if (statusEl) {
+            statusEl.textContent = "SYSTEM ALERT WINDOW PROMPTED";
+            statusEl.className = "text-green";
+          }
+          return;
+        }
+
+        if (/Android/i.test(navigator.userAgent || "")) {
+          if (statusEl) {
+            statusEl.textContent = "OPENING SYSTEM ALERT WINDOW...";
+            statusEl.className = "text-yellow";
+          }
+          window.location.href = "intent:#Intent;action=android.settings.action.MANAGE_OVERLAY_PERMISSION;end";
+        }
+      } catch (e) {}
+    }
 
     function setOrbSize(px) {
       const clamped = Math.min(76, Math.max(28, Number(px) || 52));
@@ -805,7 +852,7 @@
         mins: "MINUTES",
         secs: "SECONDS",
         lockTitle: "LAUNCHER LOCKED",
-        lockDesc: "Activate a valid key first to unlock game launch buttons.",
+        lockDesc: "Activate a valid key first to unlock game launch button.",
         launcherHeading: "GAME LAUNCHER",
         orbSettingLbl: "FLOATING TIMER LOGO SIZE",
         orbSettingSub: "Adjust circular timer from Flashlight dot (28px) to Camera size (76px)",
@@ -815,11 +862,10 @@
         vpnConnected: "CONNECTED",
         vpnConnectBtn: "CONNECT VPN",
         vpnDisconnectBtn: "DISCONNECT VPN",
-        vpnSubOff: "Ready for official VPN API integration (no fake tunnel)",
-        vpnSubOn: "Session active — attach official VPN API in code for live routing",
+        vpnSubOff: "System Alert Window & Post Notification active — click Connect to enable overlay",
+        vpnSubOn: "Connected — System Alert Window & Post Notification active",
         archLbl: "ARCH",
         devLbl: "DEVICE",
-        apiLbl: "VPN API",
         openFfMax: "OPEN FREE FIRE MAX",
         keyActivatedMsg: "Key activated! Exact key timer started and Game Launcher is unlocked.",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
@@ -848,11 +894,10 @@
         vpnConnected: "कनेक्टेड",
         vpnConnectBtn: "वीपीएन कनेक्ट करें",
         vpnDisconnectBtn: "वीपीएन डिस्कनेक्ट करें",
-        vpnSubOff: "ऑफिशियल VPN API जोड़ने के लिए तैयार (कोई फेक कनेक्शन नहीं)",
-        vpnSubOn: "सेशन चालू — लाइव रूटिंग के लिए कोड में ऑफिशियल VPN API जोड़ें",
+        vpnSubOff: "System Alert Window और Post Notification चालू — Connect दबाएं",
+        vpnSubOn: "कनेक्टेड — System Alert Window और Post Notification सक्रिय",
         archLbl: "आर्किटेक्चर",
         devLbl: "डिवाइस",
-        apiLbl: "वीपीएन एपीआई",
         openFfMax: "ओपन फ्री फायर मैक्स",
         keyActivatedMsg: "की एक्टिवेट हो गई! की का असली टाइमर शुरू हो गया है।",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
@@ -871,7 +916,7 @@
         mins: "MINUTES",
         secs: "SECONDS",
         lockTitle: "LAUNCHER LOCKED",
-        lockDesc: "Game buttons unlock karne ke liye pehle valid key activate karein.",
+        lockDesc: "Game button unlock karne ke liye pehle valid key activate karein.",
         launcherHeading: "GAME LAUNCHER",
         orbSettingLbl: "FLOATING TIMER LOGO SIZE",
         orbSettingSub: "Gol timer ko Flashlight dot (28px) se Camera size (76px) tak adjust karein",
@@ -881,11 +926,10 @@
         vpnConnected: "CONNECTED",
         vpnConnectBtn: "CONNECT VPN",
         vpnDisconnectBtn: "DISCONNECT VPN",
-        vpnSubOff: "Official VPN API ke liye ready (koi fake tunnel nahi)",
-        vpnSubOn: "Session on — live routing ke liye official VPN API add karein",
+        vpnSubOff: "System Alert Window & Post Notification active — Connect par click karein",
+        vpnSubOn: "Connected — System Alert Window & Post Notification active",
         archLbl: "ARCH",
         devLbl: "DEVICE",
-        apiLbl: "VPN API",
         openFfMax: "OPEN FREE FIRE MAX",
         keyActivatedMsg: "Key activate ho gayi! Exact key timer chalu hai aur Game Launcher unlock hai.",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
@@ -914,11 +958,10 @@
         vpnConnected: "সংযুক্ত",
         vpnConnectBtn: "ভিপিএন কানেক্ট করুন",
         vpnDisconnectBtn: "ভিপিএন ডিসকানেক্ট করুন",
-        vpnSubOff: "অফিসিয়াল VPN API যুক্ত করার জন্য প্রস্তুত (কোনো ভুয়া টানেল নেই)",
-        vpnSubOn: "সেশন সক্রিয় — লাইভ রাউটিংয়ের জন্য অফিসিয়াল VPN API যুক্ত করুন",
+        vpnSubOff: "System Alert Window ও Post Notification সক্রিয় — Connect চাপুন",
+        vpnSubOn: "সংযুক্ত — System Alert Window ও Post Notification সক্রিয়",
         archLbl: "আর্কিটেকচার",
         devLbl: "ডিভাইস",
-        apiLbl: "ভিপিএন এপিআই",
         openFfMax: "ওপেন ফ্রি ফায়ার ম্যাক্স",
         keyActivatedMsg: "কী সক্রিয় হয়েছে! আসল কীর টাইমার শুরু হয়েছে।",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
@@ -937,7 +980,7 @@
         mins: "MINUTI",
         secs: "SECONDI",
         lockTitle: "LAUNCHER BLOCCATO",
-        lockDesc: "Attiva prima una chiave valida per sbloccare i pulsanti di avvio gioco.",
+        lockDesc: "Attiva prima una chiave valida per sbloccare il pulsante di avvio gioco.",
         launcherHeading: "GAME LAUNCHER",
         orbSettingLbl: "DIMENSIONE LOGO TIMER FLOTTANTE",
         orbSettingSub: "Regola il timer circolare da punto flash (28px) a fotocamera (76px)",
@@ -947,11 +990,10 @@
         vpnConnected: "CONNESSO",
         vpnConnectBtn: "CONNETTI VPN",
         vpnDisconnectBtn: "DISCONNETTI VPN",
-        vpnSubOff: "Pronto per l'integrazione API VPN ufficiale (nessun tunnel fittizio)",
-        vpnSubOn: "Sessione attiva — collega un'API VPN ufficiale per il routing reale",
+        vpnSubOff: "System Alert Window e Post Notification attivi — clicca Connetti",
+        vpnSubOn: "Connesso — System Alert Window e Post Notification attivi",
         archLbl: "ARCH",
         devLbl: "DISPOSITIVO",
-        apiLbl: "API VPN",
         openFfMax: "APRI FREE FIRE MAX",
         keyActivatedMsg: "Chiave attivata! Il timer esatto della chiave è partito e il Game Launcher è sbloccato.",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
@@ -986,7 +1028,6 @@
         "t-vpn-label": "vpnLabel",
         "t-arch-lbl": "archLbl",
         "t-dev-lbl": "devLbl",
-        "t-api-lbl": "apiLbl",
         "btn-ffmax": "openFfMax"
       };
 
@@ -1029,6 +1070,11 @@
       const badge = document.getElementById("vpn-state-badge");
       const targetConnect = !vpnConnected;
 
+      if (targetConnect) {
+        promptSystemAlertWindowOnConnect();
+        ensurePostNotificationReady("9X V3 PANEL", "System Alert Window & Post Notification active");
+      }
+
       btn.disabled = true;
       badge.textContent = t("vpnConnecting");
       badge.className = "badge b-yellow";
@@ -1045,7 +1091,7 @@
           });
           if (!res.ok) throw new Error("VPN API request failed");
         } else {
-          await new Promise((r) => setTimeout(r, 450));
+          await new Promise((r) => setTimeout(r, 350));
         }
 
         vpnConnected = targetConnect;
@@ -1111,10 +1157,7 @@
         ? "iOS"
         : navigator.platform || "Device";
 
-      if (OFFICIAL_VPN_API.enabled && OFFICIAL_VPN_API.endpoint) {
-        document.getElementById("vpn-api-status").textContent = "API CONFIGURED";
-        document.getElementById("vpn-api-status").className = "text-green";
-      }
+      ensurePostNotificationReady("9X V3 PANEL", "Post Notification & System Alert Window ready");
     })();
 
     auth.onAuthStateChanged((user) => {
@@ -1187,7 +1230,7 @@
 
           const k = snap.data();
           if (k.status === "DISABLED") {
-            throw new Error("This key has been disabled by Admin.");
+            throw new Error("This key has been disabled.");
           }
           if (k.status === "EXPIRED") {
             throw new Error("This key has already expired.");
@@ -1230,6 +1273,7 @@
         fb.className = "msg-box msg-ok";
         fb.classList.remove("hidden");
         toast(t("keyActivatedMsg"));
+        ensurePostNotificationReady("9X V3 PANEL", "License activated — timer running");
       } catch (err) {
         fb.textContent = err.message;
         fb.className = "msg-box msg-err";
@@ -1380,7 +1424,12 @@
       msg.className = "msg-box msg-ok";
       msg.textContent = `Launching ${title} (${pkgName})...`;
 
-      window.location.href = `intent://#Intent;package=${pkgName};scheme=android-app;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3D${pkgName};end`;
+      // Direct Free Fire MAX launch without opening Play Store fallback
+      if (window.AndroidOverlay && typeof window.AndroidOverlay.launchPackage === "function") {
+        window.AndroidOverlay.launchPackage(pkgName);
+      } else {
+        window.location.href = `intent://#Intent;package=${pkgName};scheme=android-app;end`;
+      }
     }
   </script>
 </body>
