@@ -261,6 +261,56 @@
       text-transform: uppercase;
     }
 
+    /* Gol-gol floating timer symbol */
+    .round-orb {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #242424, #0c0c0c 78%);
+      border: 2.5px solid var(--green);
+      box-shadow: 0 0 18px rgba(0, 255, 136, 0.5), inset 0 0 10px rgba(0, 255, 136, 0.2);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      user-select: none;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .round-orb.low {
+      border-color: var(--red);
+      box-shadow: 0 0 20px rgba(255, 68, 68, 0.7), inset 0 0 10px rgba(255, 68, 68, 0.25);
+    }
+
+    .orb-sub {
+      font-size: 8px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+    }
+
+    .orb-clock {
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--green);
+      margin-top: 2px;
+      line-height: 1.15;
+    }
+
+    .round-orb.low .orb-clock {
+      color: var(--red);
+    }
+
     .footer {
       text-align: center;
       color: #777777;
@@ -274,11 +324,16 @@
   </style>
 </head>
 <body>
+  <div id="round-orb" class="round-orb hidden" title="Drag to move">
+    <span class="orb-sub">FF MAX</span>
+    <span id="orb-clock" class="orb-clock">00:00:00</span>
+  </div>
+
   <div class="panel-wrap">
     <div class="title">9X MIG</div>
     <div class="subtitle">9X MIG - Login Key Required</div>
 
-    <div class="login-box">
+    <div id="login-box" class="login-box">
       <div class="top-row">
         <span class="label-txt">9X MIG LICENSE KEY</span>
         <span id="conn-badge" class="status-pill">CONNECTING...</span>
@@ -342,7 +397,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
   <script>
-    const CONNECT_API_URL = "https://ninex9xi.onrender.com/connect";
+    const FF_MAX_PACKAGE = "com.dts.freefiremax";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDrITJxbabeDWgRYcmeTjf4VZpwhWsn0QU",
@@ -360,6 +415,43 @@
     let currentUid = null;
     let countdownInterval = null;
     let unsubSession = null;
+    let expiryHandled = false;
+
+    function makeOrbDraggable() {
+      const orb = document.getElementById("round-orb");
+      if (!orb) return;
+
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let origLeft = 0;
+      let origTop = 0;
+
+      orb.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        const rect = orb.getBoundingClientRect();
+        orb.style.transform = "none";
+        orb.style.left = rect.left + "px";
+        orb.style.top = rect.top + "px";
+        origLeft = rect.left;
+        origTop = rect.top;
+        startX = e.clientX;
+        startY = e.clientY;
+        orb.setPointerCapture(e.pointerId);
+      });
+
+      orb.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const nextLeft = Math.max(6, Math.min(window.innerWidth - orb.offsetWidth - 6, origLeft + (e.clientX - startX)));
+        const nextTop = Math.max(6, Math.min(window.innerHeight - orb.offsetHeight - 6, origTop + (e.clientY - startY)));
+        orb.style.left = nextLeft + "px";
+        orb.style.top = nextTop + "px";
+      });
+
+      orb.addEventListener("pointerup", () => {
+        dragging = false;
+      });
+    }
 
     function getDeviceTag() {
       try {
@@ -382,6 +474,7 @@
     }
 
     (function initSavedKey() {
+      makeOrbDraggable();
       const devTag = getDeviceTag();
       document.getElementById("device-tag").textContent = devTag;
 
@@ -417,20 +510,28 @@
       return 0;
     }
 
-    function parseDurationMs(payloadData) {
-      if (!payloadData) return 3600000;
-      if (payloadData.duration_ms) return Math.max(1000, Number(payloadData.duration_ms));
-      if (payloadData.duration) {
-        const val = Number(payloadData.duration);
-        return Math.max(1000, val > 1000000000 ? val : val * 1000);
-      }
-      if (payloadData.remaining_seconds) return Math.max(1000, Number(payloadData.remaining_seconds) * 1000);
-      if (payloadData.expiry) {
-        const exp = Number(payloadData.expiry);
-        const expMs = exp < 10000000000 ? exp * 1000 : exp;
-        return Math.max(1000, expMs - Date.now());
-      }
-      return 3600000;
+    function durationToMs(val, unit) {
+      const n = Math.max(1, Number(val) || 1);
+      const map = {
+        seconds: 1000,
+        minutes: 60000,
+        hours: 3600000,
+        days: 86400000,
+        months: 30 * 86400000,
+        years: 365 * 86400000
+      };
+      return n * (map[unit] || 86400000);
+    }
+
+    function formatOrbClock(ms) {
+      if (ms <= 0) return "00:00:00";
+      const totalSec = Math.floor(ms / 1000);
+      const d = Math.floor(totalSec / 86400);
+      const h = Math.floor((totalSec % 86400) / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      if (d > 0) return `${d}d ${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
 
     auth.onAuthStateChanged((user) => {
@@ -456,12 +557,40 @@
         const d = snap.data();
         const expMs = extractMs(d.expiresAt);
         if (d.status !== "ACTIVE" || Date.now() >= expMs) {
-          expireKeyAndSession(d.keyCode, uid);
-          stopCountdownUI();
+          handleSessionExpired(d.keyCode, uid);
           return;
         }
-        startCountdownUI(d.keyCode, d.label || "9X MIG", expMs);
+        expiryHandled = false;
+        startCountdownUI(d.keyCode, d.label || "9X MIG", expMs, false);
       });
+    }
+
+    function openFreeFireMax() {
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.launchGame === "function") {
+          window.AndroidBridge.launchGame(FF_MAX_PACKAGE);
+          return;
+        }
+      } catch (e) {}
+
+      window.location.href = `intent://#Intent;package=${FF_MAX_PACKAGE};scheme=android-app;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3D${FF_MAX_PACKAGE};end`;
+    }
+
+    function kickOutOfGame() {
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.exitGame === "function") {
+          window.AndroidBridge.exitGame();
+          return;
+        }
+        if (window.AndroidBridge && typeof window.AndroidBridge.closePanel === "function") {
+          window.AndroidBridge.closePanel();
+          return;
+        }
+      } catch (e) {}
+
+      try {
+        window.location.href = "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.HOME;end";
+      } catch (e) {}
     }
 
     async function verifyAndStartTimer() {
@@ -501,90 +630,85 @@
 
       btnEl.disabled = true;
       btnEl.textContent = "VERIFYING...";
-      setMsg("Connecting to 9X MIG server...", "warn");
+      setMsg("Checking key in database...", "warn");
 
       try {
         const keyRef = db.collection("keys").doc(rawKey);
-        const keySnap = await keyRef.get();
-        const existingData = keySnap.exists ? keySnap.data() : null;
+        let finalExpMs = 0;
+        let label = "9X MIG";
+        let resumed = false;
 
-        // Agar key pehle se expired mark hai to turant rok do
-        if (existingData && existingData.status === "EXPIRED") {
-          throw new Error("This license key has already expired!");
-        }
+        await db.runTransaction(async (tx) => {
+          const snap = await tx.get(keyRef);
+          if (!snap.exists) {
+            throw new Error("Invalid key! Database mein nahi mili.");
+          }
 
-        const existingExpMs = existingData ? extractMs(existingData.expiresAt) : 0;
+          const k = snap.data();
+          const nowMs = Date.now();
+          label = k.label || "9X MIG";
 
-        // Agar key pehle activate ho chuki thi aur uska fixed expiry time nikal gaya hai
-        if (existingExpMs > 0 && Date.now() >= existingExpMs) {
-          await expireKeyAndSession(rawKey, currentUid);
-          throw new Error("This license key has expired!");
-        }
+          if (k.status === "DISABLED") {
+            throw new Error("This license key has been disabled.");
+          }
 
-        const bodyParams = new URLSearchParams({
-          game: "9X MIG",
-          user_key: rawKey,
-          serial: serial
+          const existingExpMs = extractMs(k.expiresAt);
+          if (k.status === "EXPIRED" || (existingExpMs > 0 && nowMs >= existingExpMs)) {
+            tx.update(keyRef, { status: "EXPIRED" });
+            throw new Error("This license key has expired!");
+          }
+
+          if (k.status === "ACTIVE" && existingExpMs > nowMs) {
+            resumed = true;
+            finalExpMs = existingExpMs;
+            tx.set(db.collection("user_sessions").doc(currentUid), {
+              uid: currentUid,
+              keyCode: rawKey,
+              label: label,
+              status: "ACTIVE",
+              activatedAt: k.activatedAt || firebase.firestore.Timestamp.fromMillis(nowMs),
+              expiresAt: firebase.firestore.Timestamp.fromMillis(finalExpMs),
+              deviceSerial: serial
+            }, { merge: true });
+            return;
+          }
+
+          if (k.status !== "UNUSED") {
+            throw new Error("This license key has already been used.");
+          }
+
+          const durMs = Number(k.durationMs) || durationToMs(k.durationVal || 1, k.durationUnit || "hours");
+          finalExpMs = nowMs + durMs;
+          const nowTs = firebase.firestore.Timestamp.fromMillis(nowMs);
+          const expTs = firebase.firestore.Timestamp.fromMillis(finalExpMs);
+
+          tx.update(keyRef, {
+            status: "ACTIVE",
+            activatedAt: nowTs,
+            expiresAt: expTs,
+            activatedBy: currentUid,
+            deviceSerial: serial
+          });
+
+          tx.set(db.collection("user_sessions").doc(currentUid), {
+            uid: currentUid,
+            keyCode: rawKey,
+            label: label,
+            status: "ACTIVE",
+            activatedAt: nowTs,
+            expiresAt: expTs,
+            deviceSerial: serial
+          });
         });
 
-        const apiResp = await fetch(CONNECT_API_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded"
-          },
-          body: bodyParams.toString()
-        });
-
-        const json = await apiResp.json();
-        if (!json || json.status !== true) {
-          throw new Error((json && json.reason) || "Key verification failed");
-        }
-
-        const dataObj = json.data || {};
-        const label = (existingData && existingData.label) || dataObj.modname || "9X MIG";
-        const nowTs = firebase.firestore.Timestamp.now();
-
-        // Agar key pehle se active thi to purana fixed expiry time hi barkarar rakho (reset mat karo)
-        let finalExpMs = existingExpMs;
-        let finalActivatedAt = existingData && existingData.activatedAt ? existingData.activatedAt : nowTs;
-
-        if (!finalExpMs || finalExpMs <= 0) {
-          const durationMs = parseDurationMs(dataObj);
-          finalExpMs = nowTs.toMillis() + durationMs;
-        }
-
-        const finalExpTs = firebase.firestore.Timestamp.fromMillis(finalExpMs);
-
-        await keyRef.set({
-          keyCode: rawKey,
-          label: label,
-          status: "ACTIVE",
-          activatedAt: finalActivatedAt,
-          expiresAt: finalExpTs,
-          activatedBy: (existingData && existingData.activatedBy) || currentUid,
-          deviceSerial: (existingData && existingData.deviceSerial) || serial
-        }, { merge: true });
-
-        await db.collection("user_sessions").doc(currentUid).set({
-          uid: currentUid,
-          keyCode: rawKey,
-          label: label,
-          status: "ACTIVE",
-          activatedAt: finalActivatedAt,
-          expiresAt: finalExpTs,
-          deviceSerial: serial
-        }, { merge: true });
-
-        startCountdownUI(rawKey, label, finalExpMs);
+        expiryHandled = false;
+        startCountdownUI(rawKey, label, finalExpMs, true);
         setMsg(
-          existingExpMs > 0
-            ? "Session Resumed! Remaining time active for " + rawKey
-            : "Login Successful! Timer started for " + rawKey,
+          resumed
+            ? "Key Resumed! Opening Free Fire Max..."
+            : "Key Verified! Opening Free Fire Max...",
           ""
         );
-        if (window.AndroidBridge && typeof window.AndroidBridge.showToast === "function") {
-          window.AndroidBridge.showToast("9X MIG Key Verified!");
-        }
       } catch (err) {
         stopCountdownUI();
         setMsg(err.message || "Verification failed", "err");
@@ -594,19 +718,25 @@
       }
     }
 
-    function startCountdownUI(keyCode, label, expMs) {
+    function startCountdownUI(keyCode, label, expMs, shouldOpenGame) {
       if (countdownInterval) clearInterval(countdownInterval);
 
+      // Login page hata kar gol symbol + timer card dikhana
+      document.getElementById("login-box").classList.add("hidden");
       document.getElementById("timer-card").classList.remove("hidden");
+      document.getElementById("round-orb").classList.remove("hidden");
+
       document.getElementById("active-key-txt").textContent = label + " (" + keyCode + ")";
       document.getElementById("expiry-txt").textContent = "Expires: " + new Date(expMs).toLocaleString();
+
+      if (shouldOpenGame) {
+        openFreeFireMax();
+      }
 
       const updateTick = () => {
         const diff = expMs - Date.now();
         if (diff <= 0) {
-          expireKeyAndSession(keyCode, currentUid);
-          stopCountdownUI();
-          setMsg("9X MIG key timer expired! Enter a new key.", "err");
+          handleSessionExpired(keyCode, currentUid);
           return;
         }
 
@@ -620,6 +750,11 @@
         document.getElementById("cd-hrs").textContent = String(hrs).padStart(2, "0");
         document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
         document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+
+        const orbClock = document.getElementById("orb-clock");
+        const orbEl = document.getElementById("round-orb");
+        if (orbClock) orbClock.textContent = formatOrbClock(diff);
+        if (orbEl) orbEl.classList.toggle("low", totalSec <= 15);
       };
 
       updateTick();
@@ -628,14 +763,23 @@
 
     function stopCountdownUI() {
       if (countdownInterval) clearInterval(countdownInterval);
+      document.getElementById("round-orb").classList.add("hidden");
       document.getElementById("timer-card").classList.add("hidden");
+      document.getElementById("login-box").classList.remove("hidden");
       document.getElementById("cd-days").textContent = "00";
       document.getElementById("cd-hrs").textContent = "00";
       document.getElementById("cd-mins").textContent = "00";
       document.getElementById("cd-secs").textContent = "00";
+      document.getElementById("orb-clock").textContent = "00:00:00";
     }
 
-    async function expireKeyAndSession(keyCode, uid) {
+    async function handleSessionExpired(keyCode, uid) {
+      if (expiryHandled) return;
+      expiryHandled = true;
+
+      stopCountdownUI();
+      setMsg("Timer expired! Game closed. Enter a new key.", "err");
+
       try {
         if (keyCode) {
           await db.collection("keys").doc(keyCode).set({ status: "EXPIRED" }, { merge: true });
@@ -644,6 +788,8 @@
           await db.collection("user_sessions").doc(uid).set({ status: "EXPIRED" }, { merge: true });
         }
       } catch (e) {}
+
+      kickOutOfGame();
     }
 
     function closePage() {
