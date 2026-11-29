@@ -1,0 +1,13 @@
+{
+  "name": "mig-connect-api",
+  "version": "1.0.0",
+  "description": "9X MIG /connect API for key verification and session timer",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}
