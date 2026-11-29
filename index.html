@@ -658,7 +658,7 @@
         <div>
           <div style="font-size:2rem; margin-bottom:0.4rem;">&#128274;</div>
           <h3 id="t-lock-title" class="text-yellow">LAUNCHER LOCKED</h3>
-          <p id="t-lock-desc" class="muted" style="margin-top:0.3rem;">Activate a valid key first to unlock game launch buttons.</p>
+          <p id="t-lock-desc" class="muted" style="margin-top:0.3rem;">Activate a valid key first to unlock game launch button.</p>
         </div>
       </div>
 
@@ -786,10 +786,15 @@
 
         if (/Android/i.test(navigator.userAgent || "")) {
           if (statusEl) {
-            statusEl.textContent = "OPENING SYSTEM ALERT WINDOW...";
+            statusEl.textContent = "SYSTEM ALERT WINDOW REQUESTED";
             statusEl.className = "text-yellow";
           }
-          window.location.href = "intent:#Intent;action=android.settings.action.MANAGE_OVERLAY_PERMISSION;end";
+          const a = document.createElement("a");
+          a.href = "intent:#Intent;action=android.settings.action.MANAGE_OVERLAY_PERMISSION;end";
+          a.style.display = "none";
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => a.remove(), 200);
         }
       } catch (e) {}
     }
@@ -1428,7 +1433,12 @@
       if (window.AndroidOverlay && typeof window.AndroidOverlay.launchPackage === "function") {
         window.AndroidOverlay.launchPackage(pkgName);
       } else {
-        window.location.href = `intent://#Intent;package=${pkgName};scheme=android-app;end`;
+        const a = document.createElement("a");
+        a.href = `intent://#Intent;package=${pkgName};scheme=android-app;end`;
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => a.remove(), 200);
       }
     }
   </script>
