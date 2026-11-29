@@ -504,6 +504,23 @@
       setMsg("Connecting to 9X MIG server...", "warn");
 
       try {
+        const keyRef = db.collection("keys").doc(rawKey);
+        const keySnap = await keyRef.get();
+        const existingData = keySnap.exists ? keySnap.data() : null;
+
+        // Agar key pehle se expired mark hai to turant rok do
+        if (existingData && existingData.status === "EXPIRED") {
+          throw new Error("This license key has already expired!");
+        }
+
+        const existingExpMs = existingData ? extractMs(existingData.expiresAt) : 0;
+
+        // Agar key pehle activate ho chuki thi aur uska fixed expiry time nikal gaya hai
+        if (existingExpMs > 0 && Date.now() >= existingExpMs) {
+          await expireKeyAndSession(rawKey, currentUid);
+          throw new Error("This license key has expired!");
+        }
+
         const bodyParams = new URLSearchParams({
           game: "9X MIG",
           user_key: rawKey,
@@ -524,20 +541,28 @@
         }
 
         const dataObj = json.data || {};
-        const durationMs = parseDurationMs(dataObj);
-        const label = dataObj.modname || "9X MIG";
+        const label = (existingData && existingData.label) || dataObj.modname || "9X MIG";
         const nowTs = firebase.firestore.Timestamp.now();
-        const expMs = nowTs.toMillis() + durationMs;
-        const expTs = firebase.firestore.Timestamp.fromMillis(expMs);
 
-        await db.collection("keys").doc(rawKey).set({
+        // Agar key pehle se active thi to purana fixed expiry time hi barkarar rakho (reset mat karo)
+        let finalExpMs = existingExpMs;
+        let finalActivatedAt = existingData && existingData.activatedAt ? existingData.activatedAt : nowTs;
+
+        if (!finalExpMs || finalExpMs <= 0) {
+          const durationMs = parseDurationMs(dataObj);
+          finalExpMs = nowTs.toMillis() + durationMs;
+        }
+
+        const finalExpTs = firebase.firestore.Timestamp.fromMillis(finalExpMs);
+
+        await keyRef.set({
           keyCode: rawKey,
           label: label,
           status: "ACTIVE",
-          activatedAt: nowTs,
-          expiresAt: expTs,
-          activatedBy: currentUid,
-          deviceSerial: serial
+          activatedAt: finalActivatedAt,
+          expiresAt: finalExpTs,
+          activatedBy: (existingData && existingData.activatedBy) || currentUid,
+          deviceSerial: (existingData && existingData.deviceSerial) || serial
         }, { merge: true });
 
         await db.collection("user_sessions").doc(currentUid).set({
@@ -545,17 +570,23 @@
           keyCode: rawKey,
           label: label,
           status: "ACTIVE",
-          activatedAt: nowTs,
-          expiresAt: expTs,
+          activatedAt: finalActivatedAt,
+          expiresAt: finalExpTs,
           deviceSerial: serial
         }, { merge: true });
 
-        startCountdownUI(rawKey, label, expMs);
-        setMsg("Login Successful! Timer started for " + rawKey, "");
+        startCountdownUI(rawKey, label, finalExpMs);
+        setMsg(
+          existingExpMs > 0
+            ? "Session Resumed! Remaining time active for " + rawKey
+            : "Login Successful! Timer started for " + rawKey,
+          ""
+        );
         if (window.AndroidBridge && typeof window.AndroidBridge.showToast === "function") {
-          window.AndroidBridge.showToast("9X MIG Key Verified! Timer Started.");
+          window.AndroidBridge.showToast("9X MIG Key Verified!");
         }
       } catch (err) {
+        stopCountdownUI();
         setMsg(err.message || "Verification failed", "err");
       } finally {
         btnEl.disabled = false;
@@ -604,13 +635,15 @@
       document.getElementById("cd-secs").textContent = "00";
     }
 
-    function expireKeyAndSession(keyCode, uid) {
-      if (keyCode) {
-        db.collection("keys").doc(keyCode).update({ status: "EXPIRED" }).catch(() => {});
-      }
-      if (uid) {
-        db.collection("user_sessions").doc(uid).update({ status: "EXPIRED" }).catch(() => {});
-      }
+    async function expireKeyAndSession(keyCode, uid) {
+      try {
+        if (keyCode) {
+          await db.collection("keys").doc(keyCode).set({ status: "EXPIRED" }, { merge: true });
+        }
+        if (uid) {
+          await db.collection("user_sessions").doc(uid).set({ status: "EXPIRED" }, { merge: true });
+        }
+      } catch (e) {}
     }
 
     function closePage() {
