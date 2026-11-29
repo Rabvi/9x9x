@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>9X V3 PANEL // User Panel</title>
+  <title>9X PANEL MIG FF  // Admin & User Panel</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -336,6 +336,40 @@
       color: var(--yellow);
     }
 
+    .switch-tabs {
+      display: flex;
+      gap: 0.5rem;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 0.3rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active.user-tab {
+      background: var(--green);
+      color: #050806;
+      box-shadow: 0 0 16px rgba(0, 255, 136, 0.35);
+    }
+
+    .tab-btn.active.admin-tab {
+      background: var(--yellow);
+      color: #090800;
+      box-shadow: 0 0 16px rgba(255, 230, 0, 0.35);
+    }
+
     .container {
       max-width: 1180px;
       margin: 0 auto 3rem;
@@ -397,6 +431,9 @@
     }
 
     input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
     select {
       width: 100%;
       background: rgba(8, 10, 14, 0.9);
@@ -414,6 +451,31 @@
       box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.12);
     }
 
+    label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.95rem;
+    }
+
+    .full { grid-column: 1 / -1; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .stat-num { font-size: 1.8rem; margin-top: 0.3rem; }
+
     .badge {
       display: inline-block;
       padding: 0.25rem 0.6rem;
@@ -427,6 +489,17 @@
     .b-yellow { background: var(--yellow-soft); color: var(--yellow); border: 1px solid rgba(255, 230, 0, 0.35); }
     .b-red { background: var(--red-soft); color: var(--red); border: 1px solid rgba(255, 59, 92, 0.35); }
     .b-muted { background: rgba(255, 255, 255, 0.08); color: var(--muted); }
+
+    .table-wrap { overflow-x: auto; margin-top: 1rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td {
+      padding: 0.75rem 0.65rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { font-family: var(--font-head); font-size: 0.7rem; color: var(--muted); }
+    .code-txt { font-family: monospace; color: var(--yellow); font-weight: 700; font-size: 0.92rem; }
 
     .cd-grid {
       display: grid;
@@ -586,10 +659,9 @@
   </div>
 
   <header class="card topbar">
-    <div class="brand">9X <span>V3 PANEL</span></div>
+    <div class="brand">9X <span>KEY</span></div>
 
     <div class="top-controls">
-      <span class="badge b-green">USER PANEL</span>
       <select id="lang-select" class="lang-select" aria-label="Select Language" onchange="setLanguage(this.value)">
         <option value="en" selected>English</option>
         <option value="hi">Hindi (हिन्दी)</option>
@@ -597,6 +669,11 @@
         <option value="bn">Bengali (বাংলা)</option>
         <option value="it">Italian (Italiano)</option>
       </select>
+
+      <div class="switch-tabs">
+        <button id="tab-user-btn" class="tab-btn user-tab active" onclick="switchPanel('user')">USER PANEL</button>
+        <button id="tab-admin-btn" class="tab-btn admin-tab" onclick="switchPanel('admin')">ADMIN PANEL</button>
+      </div>
     </div>
   </header>
 
@@ -708,10 +785,163 @@
             &#9654; OPEN FREE FIRE MAX
           </button>
         </div>
+
+        <div class="game-box">
+          <div>
+            <h3>FREE FIRE INDIA</h3>
+            <div class="muted">pkg: com.dts.freefireind</div>
+          </div>
+          <button id="btn-ffindia" class="btn btn-yellow btn-block" disabled onclick="launchGame('com.dts.freefireind', 'Free Fire India')">
+            &#9654; OPEN FREE FIRE INDIA
+          </button>
+        </div>
+
+        <div class="game-box">
+          <div>
+            <h3>FREE FIRE</h3>
+            <div class="muted">pkg: com.dts.freefireth</div>
+          </div>
+          <button id="btn-ff" class="btn btn-outline-y btn-block" disabled onclick="launchGame('com.dts.freefireth', 'Free Fire')">
+            &#9654; OPEN FREE FIRE
+          </button>
+        </div>
       </div>
 
       <div id="launcher-msg" class="msg-box msg-warn hidden"></div>
     </section>
+  </main>
+
+  <main id="admin-panel" class="container hidden">
+    <section id="admin-login-card" class="card" style="max-width:440px; margin:1.5rem auto; width:100%;">
+      <span class="badge b-yellow">ADMIN AUTH</span>
+      <h2 id="t-adm-login-title" style="margin-top:0.5rem;">ADMIN PANEL LOGIN</h2>
+      <p id="t-adm-login-sub" class="muted" style="margin-bottom:1rem;">Sign in with your Firebase Admin Email &amp; Password</p>
+
+      <div style="display:flex; flex-direction:column; gap:0.85rem;">
+        <div>
+          <label id="t-adm-email-lbl">Admin Email</label>
+          <input id="admin-email" type="email" placeholder="admin@example.com" />
+        </div>
+        <div>
+          <label id="t-adm-pass-lbl">Password</label>
+          <input id="admin-pass" type="password" placeholder="••••••••" />
+        </div>
+        <button id="t-adm-login-btn" class="btn btn-yellow btn-block" onclick="adminLogin()">LOGIN TO ADMIN</button>
+      </div>
+    </section>
+
+    <div id="admin-dashboard" class="hidden" style="display:flex; flex-direction:column; gap:1.3rem;">
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
+        <div>
+          <span class="badge b-yellow">ADMIN CONNECTED</span>
+          <span id="admin-email-txt" class="muted" style="margin-left:0.5rem;"></span>
+        </div>
+        <button id="t-adm-logout-btn" class="btn btn-sm btn-danger" onclick="adminLogout()">Logout</button>
+      </div>
+
+      <div class="stats-row">
+        <div class="card">
+          <div id="t-st-total" class="muted">TOTAL KEYS</div>
+          <div id="st-total" class="stat-num text-yellow">0</div>
+        </div>
+        <div class="card">
+          <div id="t-st-active" class="muted">ACTIVE KEYS</div>
+          <div id="st-active" class="stat-num text-green">0</div>
+        </div>
+        <div class="card">
+          <div id="t-st-unused" class="muted">UNUSED KEYS</div>
+          <div id="st-unused" class="stat-num">0</div>
+        </div>
+        <div class="card">
+          <div id="t-st-exp" class="muted">EXPIRED / DISABLED</div>
+          <div id="st-exp" class="stat-num text-red">0</div>
+        </div>
+      </div>
+
+      <section class="card">
+        <h2 id="t-gen-title" style="margin-bottom:0.25rem;">GENERATE KEY</h2>
+        <p id="t-gen-sub" class="muted" style="margin-bottom:1rem;">Create custom or auto keys with flexible duration (1 second to 1 year+)</p>
+
+        <div class="form-grid">
+          <div>
+            <label id="t-lbl-custom">Custom Key (Optional)</label>
+            <input id="gen-custom-key" type="text" placeholder="Blank = Auto Generate" style="text-transform:uppercase;" />
+          </div>
+
+          <div>
+            <label id="t-lbl-label">Key Label / Note</label>
+            <input id="gen-label" type="text" placeholder="e.g. 1 Day VIP" value="VIP Key" />
+          </div>
+
+          <div>
+            <label id="t-lbl-qty">Quantity (1 - 50)</label>
+            <input id="gen-qty" type="number" min="1" max="50" value="1" />
+          </div>
+
+          <div>
+            <label id="t-lbl-dur">Duration Value</label>
+            <input id="gen-dur-val" type="number" min="1" value="1" />
+          </div>
+
+          <div>
+            <label id="t-lbl-unit">Time Unit</label>
+            <select id="gen-dur-unit">
+              <option value="seconds">Seconds</option>
+              <option value="minutes">Minutes</option>
+              <option value="hours">Hours</option>
+              <option value="days" selected>Days</option>
+              <option value="months">Months (30 Days)</option>
+              <option value="years">Years (365 Days)</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <button id="gen-key-btn" class="btn btn-green btn-block" onclick="generateKeys()">+ GENERATE KEY</button>
+          </div>
+        </div>
+
+        <div id="last-gen-box" class="msg-box msg-ok hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <strong id="last-gen-code" style="font-family:monospace; font-size:1rem;"></strong>
+            <button id="t-copy-btn" class="btn btn-sm btn-yellow" onclick="copyLastGenerated()">COPY</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.7rem;">
+          <h2 id="t-allkeys-title">ALL KEYS</h2>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <input id="admin-search" type="text" placeholder="Search key or label..." style="width:190px;" oninput="renderKeysTable()" />
+            <select id="admin-filter" style="width:140px;" onchange="renderKeysTable()">
+              <option value="ALL">All</option>
+              <option value="UNUSED">Unused</option>
+              <option value="ACTIVE">Active</option>
+              <option value="EXPIRED">Expired</option>
+              <option value="DISABLED">Disabled</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th id="t-th-key">Key</th>
+                <th id="t-th-status">Status</th>
+                <th id="t-th-dur">Duration</th>
+                <th id="t-th-exp">Expires At</th>
+                <th id="t-th-rem">Remaining</th>
+                <th id="t-th-act">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="keys-tbody">
+              <tr><td colspan="6" class="muted">Loading keys...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   </main>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -738,34 +968,17 @@
     const auth = firebase.auth();
     const db = firebase.firestore();
 
+    let keysCache = [];
     let cdTimer = null;
     let currentSessionUid = null;
     let activeUserKeyDocId = null;
     let currentExpiresAtMs = 0;
+    let lastGeneratedText = "";
     let unsubscribeSession = null;
     let vpnConnected = false;
     let currentLang = "en";
     let currentOrbSize = 52;
     let activeLaunchedGameTag = "";
-
-    function requestAndroidPermissionsOnConnect() {
-      if (window.AndroidOverlay) {
-        if (typeof window.AndroidOverlay.requestOverlayPermission === "function") {
-          window.AndroidOverlay.requestOverlayPermission();
-        } else if (typeof window.AndroidOverlay.requestSystemAlertWindow === "function") {
-          window.AndroidOverlay.requestSystemAlertWindow();
-        } else if (typeof window.AndroidOverlay.checkOverlayPermission === "function") {
-          window.AndroidOverlay.checkOverlayPermission();
-        }
-
-        if (typeof window.AndroidOverlay.requestNotificationPermission === "function") {
-          window.AndroidOverlay.requestNotificationPermission();
-        }
-      }
-      if ("Notification" in window && Notification.permission === "default") {
-        Notification.requestPermission().catch(() => {});
-      }
-    }
 
     function setOrbSize(px) {
       const clamped = Math.min(76, Math.max(28, Number(px) || 52));
@@ -812,6 +1025,8 @@
 
     const I18N = {
       en: {
+        userTab: "USER PANEL",
+        adminTab: "ADMIN PANEL",
         expiredTitle: "WARNING:",
         expiredDesc: "Don't use ban risk — Ban risk. Contact your seller to buy key.",
         actHeading: "KEY ACTIVATION",
@@ -841,10 +1056,40 @@
         devLbl: "DEVICE",
         apiLbl: "VPN API",
         openFfMax: "OPEN FREE FIRE MAX",
+        openFfIndia: "OPEN FREE FIRE INDIA",
+        openFf: "OPEN FREE FIRE",
+        admLoginTitle: "ADMIN PANEL LOGIN",
+        admLoginSub: "Sign in with your Firebase Admin Email & Password",
+        admEmailLbl: "Admin Email",
+        admPassLbl: "Password",
+        admLoginBtn: "LOGIN TO ADMIN",
+        admLogoutBtn: "Logout",
+        stTotal: "TOTAL KEYS",
+        stActive: "ACTIVE KEYS",
+        stUnused: "UNUSED KEYS",
+        stExp: "EXPIRED / DISABLED",
+        genTitle: "GENERATE KEY",
+        genSub: "Create custom or auto keys with flexible duration (1 second to 1 year+)",
+        lblCustom: "Custom Key (Optional)",
+        lblLabel: "Key Label / Note",
+        lblQty: "Quantity (1 - 50)",
+        lblDur: "Duration Value",
+        lblUnit: "Time Unit",
+        genBtn: "+ GENERATE KEY",
+        copyBtn: "COPY",
+        allKeysTitle: "ALL KEYS",
+        thKey: "Key",
+        thStatus: "Status",
+        thDur: "Duration",
+        thExp: "Expires At",
+        thRem: "Remaining",
+        thAct: "Actions",
         keyActivatedMsg: "Key activated! Exact key timer started and Game Launcher is unlocked.",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       },
       hi: {
+        userTab: "यूजर पैनल",
+        adminTab: "एडमिन पैनल",
         expiredTitle: "वार्निंग:",
         expiredDesc: "Don't use ban risk — Ban risk. Contact your seller to buy key.",
         actHeading: "की एक्टिवेशन",
@@ -874,10 +1119,40 @@
         devLbl: "डिवाइस",
         apiLbl: "वीपीएन एपीआई",
         openFfMax: "ओपन फ्री फायर मैक्स",
+        openFfIndia: "ओपन फ्री फायर इंडिया",
+        openFf: "ओपन फ्री फायर",
+        admLoginTitle: "एडमिन पैनल लॉगिन",
+        admLoginSub: "अपने Firebase Admin ईमेल और पासवर्ड से लॉगिन करें",
+        admEmailLbl: "एडमिन ईमेल",
+        admPassLbl: "पासवर्ड",
+        admLoginBtn: "एडमिन लॉगिन",
+        admLogoutBtn: "लॉगआउट",
+        stTotal: "कुल कीज़",
+        stActive: "एक्टिव कीज़",
+        stUnused: "अनयूज्ड कीज़",
+        stExp: "एक्सपायर्ड / डिसेबल्ड",
+        genTitle: "की जनरेट करें",
+        genSub: "कस्टम या ऑटो की बनाएं और टाइमिंग सेट करें (1 सेकंड से 1 साल+)",
+        lblCustom: "कस्टम की (वैकल्पिक)",
+        lblLabel: "की नाम / नोट",
+        lblQty: "संख्या (1 - 50)",
+        lblDur: "अवधि मान",
+        lblUnit: "समय इकाई",
+        genBtn: "+ की जनरेट करें",
+        copyBtn: "कॉपी",
+        allKeysTitle: "सभी कीज़",
+        thKey: "की",
+        thStatus: "स्टेटस",
+        thDur: "अवधि",
+        thExp: "एक्सपायरी समय",
+        thRem: "बचा समय",
+        thAct: "एक्शन",
         keyActivatedMsg: "की एक्टिवेट हो गई! की का असली टाइमर शुरू हो गया है।",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       },
       hinglish: {
+        userTab: "USER PANEL",
+        adminTab: "ADMIN PANEL",
         expiredTitle: "WARNING:",
         expiredDesc: "Don't use ban risk — Ban risk. Contact your seller to buy key.",
         actHeading: "KEY ACTIVATION",
@@ -907,10 +1182,40 @@
         devLbl: "DEVICE",
         apiLbl: "VPN API",
         openFfMax: "OPEN FREE FIRE MAX",
+        openFfIndia: "OPEN FREE FIRE INDIA",
+        openFf: "OPEN FREE FIRE",
+        admLoginTitle: "ADMIN PANEL LOGIN",
+        admLoginSub: "Apne Firebase Admin Email & Password se login karein",
+        admEmailLbl: "Admin Email",
+        admPassLbl: "Password",
+        admLoginBtn: "LOGIN TO ADMIN",
+        admLogoutBtn: "Logout",
+        stTotal: "TOTAL KEYS",
+        stActive: "ACTIVE KEYS",
+        stUnused: "UNUSED KEYS",
+        stExp: "EXPIRED / DISABLED",
+        genTitle: "GENERATE KEY",
+        genSub: "Custom ya auto key banayein aur timing set karein (1 sec se 1 yr+)",
+        lblCustom: "Custom Key (Optional)",
+        lblLabel: "Key Label / Note",
+        lblQty: "Quantity (1 - 50)",
+        lblDur: "Duration Value",
+        lblUnit: "Time Unit",
+        genBtn: "+ GENERATE KEY",
+        copyBtn: "COPY",
+        allKeysTitle: "ALL KEYS",
+        thKey: "Key",
+        thStatus: "Status",
+        thDur: "Duration",
+        thExp: "Expires At",
+        thRem: "Remaining",
+        thAct: "Actions",
         keyActivatedMsg: "Key activate ho gayi! Exact key timer chalu hai aur Game Launcher unlock hai.",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       },
       bn: {
+        userTab: "ইউজার প্যানেল",
+        adminTab: "অ্যাডমিন প্যানেল",
         expiredTitle: "WARNING:",
         expiredDesc: "Don't use ban risk — Ban risk. Contact your seller to buy key.",
         actHeading: "কী অ্যাক্টিভেশন",
@@ -940,10 +1245,40 @@
         devLbl: "ডিভাইস",
         apiLbl: "ভিপিএন এপিআই",
         openFfMax: "ওপেন ফ্রি ফায়ার ম্যাক্স",
+        openFfIndia: "ওপেন ফ্রি ফায়ার ইন্ডিয়া",
+        openFf: "ওপেন ফ্রি ফায়ার",
+        admLoginTitle: "অ্যাডমিন লগইন",
+        admLoginSub: "আপনার Firebase Admin ইমেল ও পাসওয়ার্ড দিয়ে লগইন করুন",
+        admEmailLbl: "অ্যাডমিন ইমেল",
+        admPassLbl: "পাসওয়ার্ড",
+        admLoginBtn: "অ্যাডমিন লগইন",
+        admLogoutBtn: "লগআউট",
+        stTotal: "মোট কী",
+        stActive: "সক্রিয় কী",
+        stUnused: "অব্যবহৃত কী",
+        stExp: "মেয়াদোত্তীর্ণ / নিষ্ক্রিয়",
+        genTitle: "কী তৈরি করুন",
+        genSub: "কাস্টম বা অটো কী তৈরি করুন এবং সময় নির্ধারণ করুন (১ সেকেন্ড থেকে ১ বছর+)",
+        lblCustom: "কাস্টম কী (ঐচ্ছিক)",
+        lblLabel: "কী লেবেল / নোট",
+        lblQty: "পরিমাণ (১ - ৫০)",
+        lblDur: "সময়ের মান",
+        lblUnit: "সময়ের একক",
+        genBtn: "+ কী তৈরি করুন",
+        copyBtn: "কপি",
+        allKeysTitle: "সব কীসমূহ",
+        thKey: "কী",
+        thStatus: "স্ট্যাটাস",
+        thDur: "সময়কাল",
+        thExp: "মেয়াদ শেষ",
+        thRem: "বাকি সময়",
+        thAct: "অ্যাকশন",
         keyActivatedMsg: "কী সক্রিয় হয়েছে! আসল কীর টাইমার শুরু হয়েছে।",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       },
       it: {
+        userTab: "PANNELLO UTENTE",
+        adminTab: "PANNELLO ADMIN",
         expiredTitle: "WARNING:",
         expiredDesc: "Don't use ban risk — Ban risk. Contact your seller to buy key.",
         actHeading: "ATTIVAZIONE CHIAVE",
@@ -973,6 +1308,34 @@
         devLbl: "DISPOSITIVO",
         apiLbl: "API VPN",
         openFfMax: "APRI FREE FIRE MAX",
+        openFfIndia: "APRI FREE FIRE INDIA",
+        openFf: "APRI FREE FIRE",
+        admLoginTitle: "ACCESSO ADMIN",
+        admLoginSub: "Accedi con Email e Password Admin di Firebase",
+        admEmailLbl: "Email Admin",
+        admPassLbl: "Password",
+        admLoginBtn: "ACCEDI COME ADMIN",
+        admLogoutBtn: "Esci",
+        stTotal: "CHIAVI TOTALI",
+        stActive: "CHIAVI ATTIVE",
+        stUnused: "CHIAVI NON USATE",
+        stExp: "SCADUTE / DISABILITATE",
+        genTitle: "GENERA CHIAVE",
+        genSub: "Crea chiavi personalizzate o automatiche con durata personalizzata (da 1 sec a 1 anno+)",
+        lblCustom: "Chiave Personalizzata (Opzionale)",
+        lblLabel: "Etichetta / Nota Chiave",
+        lblQty: "Quantità (1 - 50)",
+        lblDur: "Valore Durata",
+        lblUnit: "Unità di Tempo",
+        genBtn: "+ GENERA CHIAVE",
+        copyBtn: "COPIA",
+        allKeysTitle: "TUTTE LE CHIAVI",
+        thKey: "Chiave",
+        thStatus: "Stato",
+        thDur: "Durata",
+        thExp: "Scadenza",
+        thRem: "Rimanente",
+        thAct: "Azioni",
         keyActivatedMsg: "Chiave attivata! Il timer esatto della chiave è partito e il Game Launcher è sbloccato.",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       }
@@ -987,6 +1350,8 @@
       document.getElementById("lang-select").value = currentLang;
 
       const mapText = {
+        "tab-user-btn": "userTab",
+        "tab-admin-btn": "adminTab",
         "t-expired-title": "expiredTitle",
         "t-expired-desc": "expiredDesc",
         "t-act-heading": "actHeading",
@@ -1007,13 +1372,41 @@
         "t-arch-lbl": "archLbl",
         "t-dev-lbl": "devLbl",
         "t-api-lbl": "apiLbl",
-        "btn-ffmax": "openFfMax"
+        "btn-ffmax": "openFfMax",
+        "btn-ffindia": "openFfIndia",
+        "btn-ff": "openFf",
+        "t-adm-login-title": "admLoginTitle",
+        "t-adm-login-sub": "admLoginSub",
+        "t-adm-email-lbl": "admEmailLbl",
+        "t-adm-pass-lbl": "admPassLbl",
+        "t-adm-login-btn": "admLoginBtn",
+        "t-adm-logout-btn": "admLogoutBtn",
+        "t-st-total": "stTotal",
+        "t-st-active": "stActive",
+        "t-st-unused": "stUnused",
+        "t-st-exp": "stExp",
+        "t-gen-title": "genTitle",
+        "t-gen-sub": "genSub",
+        "t-lbl-custom": "lblCustom",
+        "t-lbl-label": "lblLabel",
+        "t-lbl-qty": "lblQty",
+        "t-lbl-dur": "lblDur",
+        "t-lbl-unit": "lblUnit",
+        "gen-key-btn": "genBtn",
+        "t-copy-btn": "copyBtn",
+        "t-allkeys-title": "allKeysTitle",
+        "t-th-key": "thKey",
+        "t-th-status": "thStatus",
+        "t-th-dur": "thDur",
+        "t-th-exp": "thExp",
+        "t-th-rem": "thRem",
+        "t-th-act": "thAct"
       };
 
       Object.keys(mapText).forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
-        if (id === "btn-ffmax") {
+        if (id === "btn-ffmax" || id === "btn-ffindia" || id === "btn-ff") {
           el.innerHTML = `&#9654; ${t(mapText[id])}`;
         } else {
           el.textContent = t(mapText[id]);
@@ -1022,6 +1415,7 @@
 
       document.getElementById("user-key-input").placeholder = t("keyPlaceholder");
       updateVpnUi();
+      if (keysCache.length > 0) renderKeysTable();
     }
 
     function updateVpnUi() {
@@ -1049,10 +1443,6 @@
       const badge = document.getElementById("vpn-state-badge");
       const targetConnect = !vpnConnected;
 
-      if (targetConnect) {
-        requestAndroidPermissionsOnConnect();
-      }
-
       btn.disabled = true;
       badge.textContent = t("vpnConnecting");
       badge.className = "badge b-yellow";
@@ -1074,12 +1464,34 @@
 
         vpnConnected = targetConnect;
         updateVpnUi();
+        if (window.AndroidApp && typeof window.AndroidApp.setVpnOverlay === "function") {
+          window.AndroidApp.setVpnOverlay(vpnConnected, currentExpiresAtMs || 0);
+        }
         toast(vpnConnected ? `${t("vpnLabel")}: ${t("vpnConnected")}` : `${t("vpnLabel")}: ${t("vpnDisconnected")}`);
       } catch (err) {
         updateVpnUi();
         toast(err.message || "VPN toggle failed", true);
       } finally {
         btn.disabled = false;
+      }
+    }
+
+    function switchPanel(panel) {
+      const userPanel = document.getElementById("user-panel");
+      const adminPanel = document.getElementById("admin-panel");
+      const tabUser = document.getElementById("tab-user-btn");
+      const tabAdmin = document.getElementById("tab-admin-btn");
+
+      if (panel === "user") {
+        userPanel.classList.remove("hidden");
+        adminPanel.classList.add("hidden");
+        tabUser.classList.add("active");
+        tabAdmin.classList.remove("active");
+      } else {
+        adminPanel.classList.remove("hidden");
+        userPanel.classList.add("hidden");
+        tabAdmin.classList.add("active");
+        tabUser.classList.remove("active");
       }
     }
 
@@ -1103,6 +1515,16 @@
         years: 365 * 86400 * 1000
       };
       return n * (map[unit] || 86400000);
+    }
+
+    function formatRemaining(ms) {
+      if (ms <= 0) return "00d 00h 00m 00s";
+      const sec = Math.floor(ms / 1000);
+      const d = Math.floor(sec / 86400);
+      const h = Math.floor((sec % 86400) / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
     }
 
     function extractMillis(tsField) {
@@ -1151,6 +1573,16 @@
         auth.signInAnonymously().catch((err) => {
           toast("Enable Anonymous Auth in Firebase: " + err.message, true);
         });
+      }
+
+      if (user && !user.isAnonymous) {
+        document.getElementById("admin-login-card").classList.add("hidden");
+        document.getElementById("admin-dashboard").classList.remove("hidden");
+        document.getElementById("admin-email-txt").textContent = user.email;
+        listenToAllKeys();
+      } else {
+        document.getElementById("admin-login-card").classList.remove("hidden");
+        document.getElementById("admin-dashboard").classList.add("hidden");
       }
     });
 
@@ -1211,7 +1643,7 @@
 
           const k = snap.data();
           if (k.status === "DISABLED") {
-            throw new Error("This key has been disabled.");
+            throw new Error("This key has been disabled by Admin.");
           }
           if (k.status === "EXPIRED") {
             throw new Error("This key has already expired.");
@@ -1286,7 +1718,9 @@
       document.getElementById("active-key-label").textContent = `${data.label || "VIP"} (${data.keyCode})`;
       document.getElementById("active-expiry-txt").textContent = new Date(expMs).toLocaleString();
 
-      document.getElementById("btn-ffmax").disabled = false;
+      ["btn-ffmax", "btn-ffindia", "btn-ff"].forEach((id) => {
+        document.getElementById(id).disabled = false;
+      });
 
       if (window.AndroidOverlay && typeof window.AndroidOverlay.startTimerOverlay === "function") {
         window.AndroidOverlay.startTimerOverlay(expMs, currentOrbSize);
@@ -1306,7 +1740,9 @@
       document.getElementById("launcher-lock").classList.remove("hidden");
       document.getElementById("floating-timer-hud").classList.add("hidden");
 
-      document.getElementById("btn-ffmax").disabled = true;
+      ["btn-ffmax", "btn-ffindia", "btn-ff"].forEach((id) => {
+        document.getElementById(id).disabled = true;
+      });
 
       if (window.AndroidOverlay && typeof window.AndroidOverlay.stopTimerOverlay === "function") {
         window.AndroidOverlay.stopTimerOverlay();
@@ -1378,7 +1814,7 @@
       const msg = document.getElementById("launcher-msg");
       msg.classList.remove("hidden");
 
-      activeLaunchedGameTag = "FF MAX";
+      activeLaunchedGameTag = pkgName.includes("freefiremax") ? "FF MAX" : "FF";
       const tagEl = document.getElementById("orb-game-tag");
       const orbEl = document.getElementById("circular-timer-orb");
       if (tagEl) {
@@ -1394,6 +1830,13 @@
         window.AndroidOverlay.showOverGame(pkgName, currentOrbSize, currentExpiresAtMs);
       }
 
+      if (window.AndroidApp && typeof window.AndroidApp.launchPackage === "function") {
+        msg.className = "msg-box msg-ok";
+        msg.textContent = `Launching ${title} (${pkgName})...`;
+        window.AndroidApp.launchPackage(pkgName);
+        return;
+      }
+
       const isAndroid = /Android/i.test(navigator.userAgent || "");
       if (!isAndroid) {
         msg.className = "msg-box msg-warn";
@@ -1404,11 +1847,189 @@
       msg.className = "msg-box msg-ok";
       msg.textContent = `Launching ${title} (${pkgName})...`;
 
-      if (window.AndroidOverlay && typeof window.AndroidOverlay.launchApp === "function") {
-        window.AndroidOverlay.launchApp(pkgName);
-      } else {
-        window.location.href = `intent://#Intent;package=${pkgName};scheme=android-app;end`;
+      // Try intent launch first, then fallback store URI if blocked/uninstalled
+      window.location.href = `intent://#Intent;package=${pkgName};scheme=android-app;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3D${pkgName};end`;
+    }
+
+    async function adminLogin() {
+      const email = document.getElementById("admin-email").value.trim();
+      const pass = document.getElementById("admin-pass").value;
+      if (!email || !pass) return toast("Enter Email and Password", true);
+
+      try {
+        await auth.signInWithEmailAndPassword(email, pass);
+        toast("Admin Login Success!");
+      } catch (err) {
+        toast(err.message, true);
       }
+    }
+
+    function adminLogout() {
+      auth.signOut().then(() => {
+        switchPanel("user");
+        toast("Logged out");
+      });
+    }
+
+    function randomCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let part = "";
+      for (let i = 0; i < 8; i++) part += chars[Math.floor(Math.random() * chars.length)];
+      return `NX-${part.slice(0, 4)}-${part.slice(4)}`;
+    }
+
+    async function generateKeys() {
+      const customRaw = document.getElementById("gen-custom-key").value.trim().toUpperCase().replace(/\s+/g, "-");
+      const label = document.getElementById("gen-label").value.trim() || "VIP Key";
+      const qty = Math.min(50, Math.max(1, parseInt(document.getElementById("gen-qty").value, 10) || 1));
+      const durVal = Math.max(1, parseInt(document.getElementById("gen-dur-val").value, 10) || 1);
+      const durUnit = document.getElementById("gen-dur-unit").value;
+      const durationMs = durationToMs(durVal, durUnit);
+
+      const btn = document.getElementById("gen-key-btn");
+      btn.disabled = true;
+      btn.textContent = "GENERATING...";
+
+      try {
+        const batch = db.batch();
+        const createdList = [];
+
+        for (let i = 0; i < qty; i++) {
+          const code = customRaw && qty === 1 ? customRaw : (customRaw ? `${customRaw}-${i + 1}` : randomCode());
+          const ref = db.collection("keys").doc(code);
+
+          batch.set(ref, {
+            keyCode: code,
+            label,
+            durationVal: durVal,
+            durationUnit: durUnit,
+            durationMs,
+            status: "UNUSED",
+            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+            activatedAt: null,
+            expiresAt: null,
+            activatedBy: null
+          });
+          createdList.push(code);
+        }
+
+        await batch.commit();
+        lastGeneratedText = createdList.join("\n");
+        document.getElementById("last-gen-code").textContent = createdList.length === 1 ? createdList[0] : `${createdList.length} Keys Generated`;
+        document.getElementById("last-gen-box").classList.remove("hidden");
+        document.getElementById("gen-custom-key").value = "";
+        toast(`${createdList.length} Key(s) Created!`);
+      } catch (err) {
+        toast(err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = t("genBtn");
+      }
+    }
+
+    function copyLastGenerated() {
+      if (!lastGeneratedText) return;
+      navigator.clipboard.writeText(lastGeneratedText);
+      toast("Copied!");
+    }
+
+    function listenToAllKeys() {
+      db.collection("keys").orderBy("createdAt", "desc").onSnapshot((snap) => {
+        keysCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderKeysTable();
+      }, (err) => {
+        toast("Check Firestore Rules: " + err.message, true);
+      });
+
+      setInterval(renderKeysTable, 1000);
+    }
+
+    function getStatus(k, now) {
+      if (k.status === "DISABLED") return "DISABLED";
+      if (k.status === "EXPIRED") return "EXPIRED";
+      if (k.status === "ACTIVE" && k.expiresAt) {
+        if (now >= extractMillis(k.expiresAt)) return "EXPIRED";
+        return "ACTIVE";
+      }
+      return "UNUSED";
+    }
+
+    function renderKeysTable() {
+      const tbody = document.getElementById("keys-tbody");
+      if (!tbody) return;
+
+      const q = (document.getElementById("admin-search").value || "").trim().toLowerCase();
+      const filter = document.getElementById("admin-filter").value;
+      const now = Date.now();
+
+      let active = 0, unused = 0, expOrDis = 0;
+
+      const rows = keysCache.filter((k) => {
+        const st = getStatus(k, now);
+        if (st === "ACTIVE") active++;
+        else if (st === "UNUSED") unused++;
+        else expOrDis++;
+
+        const okFilter = filter === "ALL" || st === filter;
+        const okQuery = !q || k.keyCode.toLowerCase().includes(q) || (k.label || "").toLowerCase().includes(q);
+        return okFilter && okQuery;
+      });
+
+      document.getElementById("st-total").textContent = keysCache.length;
+      document.getElementById("st-active").textContent = active;
+      document.getElementById("st-unused").textContent = unused;
+      document.getElementById("st-exp").textContent = expOrDis;
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="muted">No keys found</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((k) => {
+        const st = getStatus(k, now);
+        const bClass = st === "ACTIVE" ? "b-green" : st === "UNUSED" ? "b-yellow" : "b-red";
+        const expMs = extractMillis(k.expiresAt);
+        const expStr = expMs ? new Date(expMs).toLocaleString() : "Not Started";
+        const remStr = st === "ACTIVE" && expMs
+          ? `<span class="text-green">${formatRemaining(expMs - now)}</span>`
+          : st === "EXPIRED"
+          ? `<span class="text-red">00d 00h 00m 00s</span>`
+          : "—";
+
+        const nextDisable = st !== "DISABLED";
+        const toggleLabel = st === "DISABLED" ? "Enable" : "Disable";
+
+        return `
+          <tr>
+            <td>
+              <div class="code-txt">${k.keyCode}</div>
+              <div class="muted">${k.label || ""}</div>
+            </td>
+            <td><span class="badge ${bClass}">${st}</span></td>
+            <td>${k.durationVal} ${k.durationUnit}</td>
+            <td>${expStr}</td>
+            <td>${remStr}</td>
+            <td style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-ghost" onclick="navigator.clipboard.writeText('${k.keyCode}'); toast('Copied')">Copy</button>
+              <button class="btn btn-sm btn-outline-y" onclick="toggleKey('${k.id}', ${nextDisable})">${toggleLabel}</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteKey('${k.id}')">Del</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function toggleKey(id, disable) {
+      await db.collection("keys").doc(id).update({
+        status: disable ? "DISABLED" : "UNUSED"
+      });
+      toast(disable ? "Key Disabled" : "Key Enabled");
+    }
+
+    async function deleteKey(id) {
+      if (!confirm("Delete this key?")) return;
+      await db.collection("keys").doc(id).delete();
+      toast("Key Deleted");
     }
   </script>
 </body>
