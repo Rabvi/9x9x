@@ -24,11 +24,7 @@
       --pill-size: 52px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background: var(--bg);
@@ -114,10 +110,6 @@
 
     .circular-timer-orb.low-time {
       border-color: var(--red);
-      box-shadow:
-        0 0 0 2px rgba(0, 0, 0, 0.85),
-        0 0 20px rgba(255, 59, 92, 0.75),
-        inset 0 0 10px rgba(255, 59, 92, 0.35);
       animation: pulseWarn 0.8s infinite;
     }
 
@@ -147,7 +139,6 @@
       color: var(--green);
       line-height: 1.05;
       text-align: center;
-      letter-spacing: 0.01em;
     }
 
     .circular-timer-orb.low-time .orb-time-text { color: var(--red); }
@@ -173,11 +164,11 @@
       letter-spacing: 0.03em;
     }
 
-    .orb-controls-bar {
+    .orb-menu-pop, .orb-controls-bar {
       display: flex;
       align-items: center;
       gap: 6px;
-      background: rgba(10, 13, 18, 0.92);
+      background: rgba(10, 13, 18, 0.95);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 230, 0, 0.35);
       border-radius: 999px;
@@ -200,10 +191,7 @@
       justify-content: center;
     }
 
-    .orb-ctrl-btn:hover {
-      background: var(--yellow);
-      color: #000;
-    }
+    .orb-ctrl-btn:hover { background: var(--yellow); color: #000; }
 
     .orb-slider {
       width: 85px;
@@ -242,12 +230,6 @@
       padding: 1.8rem 1.5rem;
       text-align: center;
       box-shadow: 0 0 45px rgba(255, 59, 92, 0.45);
-      animation: popScale 0.25s ease;
-    }
-
-    @keyframes popScale {
-      from { transform: scale(0.9); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
     }
 
     .warn-icon-ring {
@@ -262,46 +244,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 22px rgba(255, 59, 92, 0.4);
     }
 
-    .warn-title {
-      font-family: var(--font-head);
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: var(--red);
-      letter-spacing: 0.06em;
-      margin-bottom: 0.65rem;
-    }
-
-    .warn-main-msg {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #ffffff;
-      background: rgba(255, 59, 92, 0.14);
-      border: 1px solid rgba(255, 59, 92, 0.38);
-      padding: 0.7rem 0.85rem;
-      border-radius: 10px;
-      margin-bottom: 0.55rem;
-    }
-
-    .warn-risk-sub {
-      font-family: var(--font-head);
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--red);
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
-    }
-
-    .warn-seller-msg {
-      font-family: var(--font-head);
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--yellow);
-      margin-bottom: 1.25rem;
-      letter-spacing: 0.04em;
-    }
+    .warn-title { font-family: var(--font-head); font-size: 1.25rem; font-weight: 900; color: var(--red); margin-bottom: 0.65rem; }
+    .warn-main-msg { font-size: 1rem; font-weight: 700; color: #ffffff; background: rgba(255, 59, 92, 0.14); border: 1px solid rgba(255, 59, 92, 0.38); padding: 0.7rem 0.85rem; border-radius: 10px; margin-bottom: 0.55rem; }
+    .warn-risk-sub { font-family: var(--font-head); font-size: 0.85rem; font-weight: 800; color: var(--red); margin-bottom: 0.75rem; }
+    .warn-seller-msg { font-family: var(--font-head); font-size: 0.86rem; font-weight: 700; color: var(--yellow); margin-bottom: 1.25rem; }
 
     .card {
       background: var(--card);
@@ -315,7 +263,7 @@
 
     .topbar {
       max-width: 1180px;
-      margin: 4.5rem auto 1rem;
+      margin: 5.5rem auto 1rem;
       padding: 0.9rem 1.2rem;
       display: flex;
       align-items: center;
@@ -327,12 +275,7 @@
     .brand { font-size: 1.2rem; font-weight: 900; }
     .brand span { color: var(--green); }
 
-    .top-controls {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-    }
+    .top-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; }
 
     .lang-select {
       width: auto;
@@ -374,37 +317,11 @@
     .btn-block { width: 100%; }
     .btn-sm { padding: 0.42rem 0.72rem; font-size: 0.7rem; }
 
-    .btn-green {
-      background: var(--green);
-      color: #040805;
-      box-shadow: 0 0 18px rgba(0, 255, 136, 0.25);
-    }
-    .btn-green:hover:not(:disabled) { box-shadow: 0 0 26px rgba(0, 255, 136, 0.45); transform: translateY(-1px); }
-
-    .btn-yellow {
-      background: var(--yellow);
-      color: #090800;
-      box-shadow: 0 0 18px rgba(255, 230, 0, 0.25);
-    }
-    .btn-yellow:hover:not(:disabled) { box-shadow: 0 0 26px rgba(255, 230, 0, 0.45); transform: translateY(-1px); }
-
-    .btn-outline-y {
-      background: var(--yellow-soft);
-      border-color: rgba(255, 230, 0, 0.4);
-      color: var(--yellow);
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: var(--border);
-      color: var(--text);
-    }
-
-    .btn-danger {
-      background: var(--red-soft);
-      border-color: rgba(255, 59, 92, 0.4);
-      color: var(--red);
-    }
+    .btn-green { background: var(--green); color: #040805; box-shadow: 0 0 18px rgba(0, 255, 136, 0.25); }
+    .btn-yellow { background: var(--yellow); color: #090800; box-shadow: 0 0 18px rgba(255, 230, 0, 0.25); }
+    .btn-outline-y { background: var(--yellow-soft); border-color: rgba(255, 230, 0, 0.4); color: var(--yellow); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.06); border-color: var(--border); color: var(--text); }
+    .btn-danger { background: var(--red-soft); border-color: rgba(255, 59, 92, 0.4); color: var(--red); }
 
     input[type="text"], select {
       width: 100%;
@@ -418,10 +335,7 @@
       outline: none;
     }
 
-    input:focus, select:focus {
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.12);
-    }
+    input:focus, select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.12); }
 
     .badge {
       display: inline-block;
@@ -437,34 +351,13 @@
     .b-red { background: var(--red-soft); color: var(--red); border: 1px solid rgba(255, 59, 92, 0.35); }
     .b-muted { background: rgba(255, 255, 255, 0.08); color: var(--muted); }
 
-    .cd-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.75rem;
-      margin: 1rem 0 0.5rem;
-    }
-    .cd-box {
-      background: rgba(7, 9, 13, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem 0.4rem;
-      text-align: center;
-    }
-    .cd-box.active-sec {
-      border-color: rgba(0, 255, 136, 0.45);
-      background: rgba(0, 255, 136, 0.06);
-    }
+    .cd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin: 1rem 0 0.5rem; }
+    .cd-box { background: rgba(7, 9, 13, 0.9); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 0.4rem; text-align: center; }
+    .cd-box.active-sec { border-color: rgba(0, 255, 136, 0.45); background: rgba(0, 255, 136, 0.06); }
     .cd-val { font-family: var(--font-head); font-size: 1.75rem; font-weight: 900; color: var(--green); display: block; }
     .cd-lbl { font-size: 0.68rem; color: var(--muted); letter-spacing: 0.08em; }
 
-    .timer-footer-brand {
-      text-align: center;
-      font-family: var(--font-head);
-      font-size: 0.75rem;
-      color: var(--yellow);
-      margin-top: 0.5rem;
-      letter-spacing: 0.04em;
-    }
+    .timer-footer-brand { text-align: center; font-family: var(--font-head); font-size: 0.75rem; color: var(--yellow); margin-top: 0.5rem; letter-spacing: 0.04em; }
 
     .vpn-bar {
       display: flex;
@@ -479,18 +372,8 @@
       margin-bottom: 1rem;
     }
 
-    .vpn-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-
-    .vpn-title-row {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-    }
+    .vpn-meta { display: flex; flex-direction: column; gap: 0.2rem; }
+    .vpn-title-row { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
 
     .launcher-card { position: relative; overflow: hidden; }
     .lock-layer {
@@ -518,11 +401,7 @@
       margin-bottom: 1rem;
     }
 
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 0.95rem;
-    }
+    .games-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.95rem; }
 
     .game-box {
       background: rgba(9, 11, 15, 0.88);
@@ -536,43 +415,18 @@
       cursor: pointer;
     }
 
-    .game-box.selected {
-      border-color: var(--green);
-      box-shadow: 0 0 16px rgba(0, 255, 136, 0.18);
-    }
+    .game-box.selected { border-color: var(--green); box-shadow: 0 0 16px rgba(0, 255, 136, 0.18); }
 
-    .msg-box {
-      margin-top: 1rem;
-      padding: 0.8rem 1rem;
-      border-radius: 10px;
-      font-size: 0.86rem;
-    }
+    .msg-box { margin-top: 1rem; padding: 0.8rem 1rem; border-radius: 10px; font-size: 0.86rem; }
     .msg-ok { background: var(--green-soft); border: 1px solid var(--green); color: var(--green); }
     .msg-err { background: var(--red-soft); border: 1px solid var(--red); color: #ff99aa; }
     .msg-warn { background: var(--yellow-soft); border: 1px solid var(--yellow); color: var(--yellow); }
 
-    .toast-wrap {
-      position: fixed;
-      bottom: 1rem;
-      right: 1rem;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-    .toast {
-      background: #12161d;
-      border-left: 4px solid var(--green);
-      padding: 0.75rem 1rem;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
-    }
+    .toast-wrap { position: fixed; bottom: 1rem; right: 1rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.5rem; }
+    .toast { background: #12161d; border-left: 4px solid var(--green); padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.84rem; box-shadow: 0 10px 25px rgba(0,0,0,0.6); }
     .toast.err { border-left-color: var(--red); }
 
-    @media (max-width: 560px) {
-      .cd-grid { grid-template-columns: repeat(2, 1fr); }
-    }
+    @media (max-width: 560px) { .cd-grid { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
 <body>
@@ -581,15 +435,26 @@
   <div class="orb orb-y"></div>
   <div id="toast-wrap" class="toast-wrap"></div>
 
-  <!-- Floating Overlay Timer + Line Below -->
+  <!-- Floating Overlay Timer + Line + Bypass/Resize Window -->
   <div id="floating-timer-hud" class="floating-hud-wrapper hidden">
-    <div id="circular-timer-orb" class="circular-timer-orb" title="Tap to adjust logo size (Flashlight -> Camera)" onclick="toggleOrbControls()">
+    <div
+      id="circular-timer-orb"
+      class="circular-timer-orb"
+      title="Tap for overlay menu • Double tap for resize"
+      onclick="handleOrbClick()"
+      ondblclick="handleOrbDoubleTap()"
+    >
       <span id="orb-game-tag" class="orb-tag-mini hidden">GAME</span>
       <span id="orb-time-text" class="orb-time-text">00:00:00</span>
       <span class="orb-sub-dot"></span>
     </div>
 
     <div class="orb-sub-line">9X Panel V3 By Salaar</div>
+
+    <div id="orb-bypass-pop" class="orb-menu-pop hidden">
+      <button type="button" class="btn btn-sm btn-green" onclick="triggerBypassOption()">BYPASS</button>
+      <button type="button" class="btn btn-sm btn-ghost" onclick="toggleOrbControls()">RESIZE</button>
+    </div>
 
     <div id="orb-controls-bar" class="orb-controls-bar hidden">
       <button type="button" class="orb-ctrl-btn" onclick="stepOrbSize(-4)" title="Smaller (Flashlight Dot)">-</button>
@@ -663,22 +528,10 @@
       </div>
 
       <div class="cd-grid">
-        <div class="cd-box">
-          <span id="cd-d" class="cd-val">00</span>
-          <span id="t-cd-days" class="cd-lbl">DAYS</span>
-        </div>
-        <div class="cd-box">
-          <span id="cd-h" class="cd-val">00</span>
-          <span id="t-cd-hours" class="cd-lbl">HOURS</span>
-        </div>
-        <div class="cd-box">
-          <span id="cd-m" class="cd-val">00</span>
-          <span id="t-cd-mins" class="cd-lbl">MINUTES</span>
-        </div>
-        <div class="cd-box active-sec">
-          <span id="cd-s" class="cd-val">00</span>
-          <span id="t-cd-secs" class="cd-lbl">SECONDS</span>
-        </div>
+        <div class="cd-box"><span id="cd-d" class="cd-val">00</span><span id="t-cd-days" class="cd-lbl">DAYS</span></div>
+        <div class="cd-box"><span id="cd-h" class="cd-val">00</span><span id="t-cd-hours" class="cd-lbl">HOURS</span></div>
+        <div class="cd-box"><span id="cd-m" class="cd-val">00</span><span id="t-cd-mins" class="cd-lbl">MINUTES</span></div>
+        <div class="cd-box active-sec"><span id="cd-s" class="cd-val">00</span><span id="t-cd-secs" class="cd-lbl">SECONDS</span></div>
       </div>
 
       <div class="timer-footer-brand">9X Panel V3 By Salaar</div>
@@ -772,6 +625,7 @@
     let vpnConnected = false;
     let currentLang = "en";
     let currentOrbSize = 52;
+    let orbClickTimer = null;
     let selectedGame = null;
     let installedGamesList = [];
 
@@ -789,13 +643,33 @@
       }
     }
 
-    function stepOrbSize(delta) {
-      setOrbSize(currentOrbSize + delta);
-    }
+    function stepOrbSize(delta) { setOrbSize(currentOrbSize + delta); }
 
     function toggleOrbControls() {
       const bar = document.getElementById("orb-controls-bar");
       if (bar) bar.classList.toggle("hidden");
+    }
+
+    function handleOrbClick() {
+      if (orbClickTimer) clearTimeout(orbClickTimer);
+      orbClickTimer = setTimeout(() => {
+        const pop = document.getElementById("orb-bypass-pop");
+        if (pop) pop.classList.toggle("hidden");
+      }, 220);
+    }
+
+    function handleOrbDoubleTap() {
+      if (orbClickTimer) { clearTimeout(orbClickTimer); orbClickTimer = null; }
+      document.getElementById("orb-bypass-pop").classList.add("hidden");
+      toggleOrbControls();
+    }
+
+    function triggerBypassOption() {
+      document.getElementById("orb-bypass-pop").classList.add("hidden");
+      if (window.AndroidBridge && typeof window.AndroidBridge.runBypass === "function") {
+        window.AndroidBridge.runBypass(selectedGame ? selectedGame.pkg : "");
+      }
+      toast("BYPASS option triggered");
     }
 
     function closeExpiryModalAndFocusInput() {
@@ -811,10 +685,7 @@
       const h = Math.floor((totalSec % 86400) / 3600);
       const m = Math.floor((totalSec % 3600) / 60);
       const s = totalSec % 60;
-
-      if (d > 0) {
-        return `${d}d ${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-      }
+      if (d > 0) return `${d}d ${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
       return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
 
@@ -828,10 +699,7 @@
         activateBtn: "ACTIVATE KEY",
         activeBadge: "ACTIVE LICENSE",
         expiresAtLbl: "EXPIRES AT",
-        days: "DAYS",
-        hours: "HOURS",
-        mins: "MINUTES",
-        secs: "SECONDS",
+        days: "DAYS", hours: "HOURS", mins: "MINUTES", secs: "SECONDS",
         lockTitle: "LAUNCHER LOCKED",
         lockDesc: "Activate a valid key first to select installed games/apps and connect VPN.",
         launcherHeading: "SELECT GAMES",
@@ -839,17 +707,12 @@
         orbSettingLbl: "FLOATING TIMER LOGO SIZE",
         orbSettingSub: "Adjust circular timer from Flashlight dot (28px) to Camera size (76px)",
         vpnLabel: "VPN CONNECTION",
-        vpnDisconnected: "DISCONNECTED",
-        vpnConnecting: "CONNECTING...",
-        vpnConnected: "CONNECTED",
-        vpnConnectBtn: "CONNECT VPN",
-        vpnDisconnectBtn: "DISCONNECT VPN",
+        vpnDisconnected: "DISCONNECTED", vpnConnecting: "CONNECTING...", vpnConnected: "CONNECTED",
+        vpnConnectBtn: "CONNECT VPN", vpnDisconnectBtn: "DISCONNECT VPN",
         vpnSubOff: "Connect VPN ke baad selected game/app open hoga",
         vpnSubOn: "VPN Connected — Selected game/app open karne ke liye ready",
         openSelectedBtn: "OPEN SELECTED",
-        archLbl: "ARCH",
-        devLbl: "DEVICE",
-        selLbl: "SELECTED",
+        archLbl: "ARCH", devLbl: "DEVICE", selLbl: "SELECTED",
         keyActivatedMsg: "Key activated! Exact key timer started — tap SELECT GAMES.",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       },
@@ -862,10 +725,7 @@
         activateBtn: "की एक्टिवेट करें",
         activeBadge: "एक्टिव लाइसेंस",
         expiresAtLbl: "समाप्ति समय",
-        days: "दिन",
-        hours: "घंटे",
-        mins: "मिनट",
-        secs: "सेकंड",
+        days: "दिन", hours: "घंटे", mins: "मिनट", secs: "सेकंड",
         lockTitle: "लॉन्चर लॉक है",
         lockDesc: "डिवाइस के गेम/ऐप्स चुनने और VPN कनेक्ट करने के लिए पहले की एक्टिवेट करें।",
         launcherHeading: "गेम चुनें",
@@ -873,17 +733,12 @@
         orbSettingLbl: "फ्लोटिंग टाइमर लोगो साइज़",
         orbSettingSub: "गोल टाइमर को फ्लैशलाइट डॉट (28px) से कैमरा साइज़ (76px) तक एडजस्ट करें",
         vpnLabel: "वीपीएन कनेक्शन",
-        vpnDisconnected: "डिस्कनेक्टेड",
-        vpnConnecting: "कनेक्ट हो रहा है...",
-        vpnConnected: "कनेक्टेड",
-        vpnConnectBtn: "वीपीएन कनेक्ट करें",
-        vpnDisconnectBtn: "वीपीएन डिस्कनेक्ट करें",
+        vpnDisconnected: "डिस्कनेक्टेड", vpnConnecting: "कनेक्ट हो रहा है...", vpnConnected: "कनेक्टेड",
+        vpnConnectBtn: "वीपीएन कनेक्ट करें", vpnDisconnectBtn: "वीपीएन डिस्कनेक्ट करें",
         vpnSubOff: "VPN कनेक्ट करने के बाद चुना गया गेम/ऐप खुलेगा",
         vpnSubOn: "VPN कनेक्टेड — चुना गया गेम/ऐप खोलने के लिए तैयार",
         openSelectedBtn: "चुना गया खोलें",
-        archLbl: "आर्किटेक्चर",
-        devLbl: "डिवाइस",
-        selLbl: "चुना गया",
+        archLbl: "आर्किटेक्चर", devLbl: "डिवाइस", selLbl: "चुना गया",
         keyActivatedMsg: "की एक्टिवेट हो गई! टाइमर शुरू हो गया है।",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       },
@@ -896,10 +751,7 @@
         activateBtn: "ACTIVATE KEY",
         activeBadge: "ACTIVE LICENSE",
         expiresAtLbl: "EXPIRES AT",
-        days: "DAYS",
-        hours: "HOURS",
-        mins: "MINUTES",
-        secs: "SECONDS",
+        days: "DAYS", hours: "HOURS", mins: "MINUTES", secs: "SECONDS",
         lockTitle: "LAUNCHER LOCKED",
         lockDesc: "Device games/apps select aur VPN connect karne ke liye pehle key activate karein.",
         launcherHeading: "SELECT GAMES",
@@ -907,59 +759,36 @@
         orbSettingLbl: "FLOATING TIMER LOGO SIZE",
         orbSettingSub: "Gol timer ko Flashlight dot (28px) se Camera size (76px) tak adjust karein",
         vpnLabel: "VPN CONNECTION",
-        vpnDisconnected: "DISCONNECTED",
-        vpnConnecting: "CONNECTING...",
-        vpnConnected: "CONNECTED",
-        vpnConnectBtn: "CONNECT VPN",
-        vpnDisconnectBtn: "DISCONNECT VPN",
+        vpnDisconnected: "DISCONNECTED", vpnConnecting: "CONNECTING...", vpnConnected: "CONNECTED",
+        vpnConnectBtn: "CONNECT VPN", vpnDisconnectBtn: "DISCONNECT VPN",
         vpnSubOff: "Connect VPN ke baad selected game/app open hoga",
         vpnSubOn: "VPN Connected — Selected game/app open karne ke liye ready",
         openSelectedBtn: "OPEN SELECTED",
-        archLbl: "ARCH",
-        devLbl: "DEVICE",
-        selLbl: "SELECTED",
+        archLbl: "ARCH", devLbl: "DEVICE", selLbl: "SELECTED",
         keyActivatedMsg: "Key activate ho gayi! Timer chalu hai — SELECT GAMES dabao.",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       }
     };
 
-    function t(key) {
-      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
-    }
+    function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key; }
 
     function setLanguage(lang) {
       currentLang = I18N[lang] ? lang : "en";
       document.getElementById("lang-select").value = currentLang;
-
       const mapText = {
-        "t-expired-title": "expiredTitle",
-        "t-expired-desc": "expiredDesc",
-        "t-act-heading": "actHeading",
-        "t-act-sub": "actSub",
-        "activate-btn": "activateBtn",
-        "t-active-badge": "activeBadge",
-        "t-expires-at-lbl": "expiresAtLbl",
-        "t-cd-days": "days",
-        "t-cd-hours": "hours",
-        "t-cd-mins": "mins",
-        "t-cd-secs": "secs",
-        "t-lock-title": "lockTitle",
-        "t-lock-desc": "lockDesc",
-        "t-launcher-heading": "launcherHeading",
-        "select-games-btn": "selectGamesBtn",
-        "t-orb-setting-lbl": "orbSettingLbl",
-        "t-orb-setting-sub": "orbSettingSub",
-        "t-vpn-label": "vpnLabel",
-        "t-arch-lbl": "archLbl",
-        "t-dev-lbl": "devLbl",
-        "t-sel-lbl": "selLbl"
+        "t-expired-title": "expiredTitle", "t-expired-desc": "expiredDesc",
+        "t-act-heading": "actHeading", "t-act-sub": "actSub", "activate-btn": "activateBtn",
+        "t-active-badge": "activeBadge", "t-expires-at-lbl": "expiresAtLbl",
+        "t-cd-days": "days", "t-cd-hours": "hours", "t-cd-mins": "mins", "t-cd-secs": "secs",
+        "t-lock-title": "lockTitle", "t-lock-desc": "lockDesc",
+        "t-launcher-heading": "launcherHeading", "select-games-btn": "selectGamesBtn",
+        "t-orb-setting-lbl": "orbSettingLbl", "t-orb-setting-sub": "orbSettingSub",
+        "t-vpn-label": "vpnLabel", "t-arch-lbl": "archLbl", "t-dev-lbl": "devLbl", "t-sel-lbl": "selLbl"
       };
-
       Object.keys(mapText).forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.textContent = t(mapText[id]);
       });
-
       document.getElementById("user-key-input").placeholder = t("keyPlaceholder");
       updateVpnUi();
       updateOpenSelectedLabel();
@@ -979,9 +808,7 @@
         if (window.AndroidApp && typeof window.AndroidApp.getInstalledGames === "function") {
           const raw = window.AndroidApp.getInstalledGames();
           const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
-          if (Array.isArray(parsed)) {
-            list = parsed;
-          }
+          if (Array.isArray(parsed)) list = parsed;
         }
       } catch (e) {}
 
@@ -1002,12 +829,10 @@
     function renderDeviceGames(list) {
       const grid = document.getElementById("device-games-grid");
       if (!grid) return;
-
       if (!list || list.length === 0) {
         grid.innerHTML = `<div class="muted">No device apps loaded. Connect AndroidApp.getInstalledGames() bridge to load games/apps from your device.</div>`;
         return;
       }
-
       grid.innerHTML = list.map((g, idx) => `
         <div id="game-card-${idx}" class="game-box ${selectedGame && selectedGame.pkg === g.pkg ? "selected" : ""}" onclick='selectGameItem(${JSON.stringify(g)}, ${idx})'>
           <div>
@@ -1024,9 +849,7 @@
     function selectGameItem(gameObj, idx) {
       selectedGame = gameObj;
       document.getElementById("selected-game-txt").textContent = gameObj.title;
-      document.querySelectorAll(".game-box").forEach((el, i) => {
-        el.classList.toggle("selected", i === idx);
-      });
+      document.querySelectorAll(".game-box").forEach((el, i) => el.classList.toggle("selected", i === idx));
       document.getElementById("open-selected-btn").disabled = !currentExpiresAtMs;
       updateOpenSelectedLabel();
     }
@@ -1078,14 +901,8 @@
         if (OFFICIAL_VPN_API.enabled && OFFICIAL_VPN_API.endpoint) {
           const res = await fetch(OFFICIAL_VPN_API.endpoint, {
             method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Authorization": `Bearer ${OFFICIAL_VPN_API.apiKey}`
-            },
-            body: JSON.stringify({
-              action: targetConnect ? "connect" : "disconnect",
-              packageName: selectedGame ? selectedGame.pkg : ""
-            })
+            headers: { "Content-Type": "application/json", "Authorization": `Bearer ${OFFICIAL_VPN_API.apiKey}` },
+            body: JSON.stringify({ action: targetConnect ? "connect" : "disconnect", packageName: selectedGame ? selectedGame.pkg : "" })
           });
           if (!res.ok) throw new Error("VPN API request failed");
         } else {
@@ -1097,9 +914,13 @@
 
         if (vpnConnected) {
           document.getElementById("floating-timer-hud").classList.remove("hidden");
+          document.getElementById("orb-bypass-pop").classList.remove("hidden");
           if (window.AndroidOverlay && typeof window.AndroidOverlay.startTimerOverlay === "function") {
             window.AndroidOverlay.startTimerOverlay(currentExpiresAtMs, currentOrbSize);
           }
+        } else {
+          document.getElementById("orb-bypass-pop").classList.add("hidden");
+          document.getElementById("orb-controls-bar").classList.add("hidden");
         }
 
         toast(vpnConnected ? `${t("vpnLabel")}: ${t("vpnConnected")}` : `${t("vpnLabel")}: ${t("vpnDisconnected")}`);
@@ -1117,9 +938,7 @@
         return;
       }
 
-      if (!selectedGame) {
-        loadDeviceGames();
-      }
+      if (!selectedGame) loadDeviceGames();
       if (!selectedGame) return;
 
       const pkgName = selectedGame.pkg;
@@ -1133,9 +952,7 @@
         tagEl.textContent = title.toUpperCase().slice(0, 8);
         tagEl.classList.remove("hidden");
       }
-      if (orbEl) {
-        orbEl.classList.add("game-mode");
-      }
+      if (orbEl) orbEl.classList.add("game-mode");
       document.getElementById("floating-timer-hud").classList.remove("hidden");
 
       if (window.AndroidOverlay && typeof window.AndroidOverlay.showOverGame === "function") {
@@ -1165,12 +982,8 @@
     function durationToMs(val, unit) {
       const n = Number(val);
       const map = {
-        seconds: 1000,
-        minutes: 60 * 1000,
-        hours: 3600 * 1000,
-        days: 86400 * 1000,
-        months: 30 * 86400 * 1000,
-        years: 365 * 86400 * 1000
+        seconds: 1000, minutes: 60 * 1000, hours: 3600 * 1000,
+        days: 86400 * 1000, months: 30 * 86400 * 1000, years: 365 * 86400 * 1000
       };
       return n * (map[unit] || 86400000);
     }
@@ -1186,11 +999,8 @@
     (function detectDevice() {
       const ua = navigator.userAgent || "";
       let arch = "64-BIT / Standard";
-      if (/arm64|aarch64|x86_64|Win64|WOW64/i.test(ua)) {
-        arch = "64-BIT";
-      } else if (/armv7|i686|i386/i.test(ua)) {
-        arch = "32-BIT";
-      }
+      if (/arm64|aarch64|x86_64|Win64|WOW64/i.test(ua)) arch = "64-BIT";
+      else if (/armv7|i686|i386/i.test(ua)) arch = "32-BIT";
 
       if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
         navigator.userAgentData.getHighEntropyValues(["bitness"]).then((h) => {
@@ -1269,20 +1079,12 @@
 
         await db.runTransaction(async (tx) => {
           const snap = await tx.get(keyRef);
-          if (!snap.exists) {
-            throw new Error("Invalid Key: Key does not exist.");
-          }
+          if (!snap.exists) throw new Error("Invalid Key: Key does not exist.");
 
           const k = snap.data();
-          if (k.status === "DISABLED") {
-            throw new Error("This key has been disabled.");
-          }
-          if (k.status === "EXPIRED") {
-            throw new Error("This key has already expired.");
-          }
-          if (k.status !== "UNUSED" || k.activatedAt !== null) {
-            throw new Error("This key has already been used.");
-          }
+          if (k.status === "DISABLED") throw new Error("This key has been disabled.");
+          if (k.status === "EXPIRED") throw new Error("This key has already expired.");
+          if (k.status !== "UNUSED" || k.activatedAt !== null) throw new Error("This key has already been used.");
 
           const nowTs = firebase.firestore.Timestamp.now();
           const durMs = Number(k.durationMs) || durationToMs(k.durationVal || 1, k.durationUnit || "days");
@@ -1308,9 +1110,7 @@
           tx.set(db.collection("user_sessions").doc(currentSessionUid), activatedPayload);
         });
 
-        if (activatedPayload) {
-          unlockLauncher(activatedPayload, computedExpMs);
-        }
+        if (activatedPayload) unlockLauncher(activatedPayload, computedExpMs);
 
         input.value = "";
         fb.textContent = t("keyActivatedMsg");
@@ -1353,9 +1153,7 @@
       document.getElementById("vpn-toggle-btn").disabled = false;
       document.getElementById("open-selected-btn").disabled = !selectedGame;
 
-      if (installedGamesList.length === 0) {
-        loadDeviceGames();
-      }
+      if (installedGamesList.length === 0) loadDeviceGames();
 
       if (window.AndroidOverlay && typeof window.AndroidOverlay.startTimerOverlay === "function") {
         window.AndroidOverlay.startTimerOverlay(expMs, currentOrbSize);
@@ -1412,16 +1210,8 @@
         document.getElementById("cd-m").textContent = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
         document.getElementById("cd-s").textContent = String(totalSec % 60).padStart(2, "0");
 
-        if (orbTxtEl) {
-          orbTxtEl.textContent = formatExactKeyOrbTime(diff);
-        }
-        if (orbEl) {
-          if (totalSec <= 10) {
-            orbEl.classList.add("low-time");
-          } else {
-            orbEl.classList.remove("low-time");
-          }
-        }
+        if (orbTxtEl) orbTxtEl.textContent = formatExactKeyOrbTime(diff);
+        if (orbEl) orbEl.classList.toggle("low-time", totalSec <= 10);
       };
 
       tick();
@@ -1430,12 +1220,8 @@
 
     async function markExpired(keyCode, uid) {
       try {
-        if (keyCode) {
-          await db.collection("keys").doc(keyCode).update({ status: "EXPIRED" }).catch(() => {});
-        }
-        if (uid) {
-          await db.collection("user_sessions").doc(uid).update({ status: "EXPIRED" }).catch(() => {});
-        }
+        if (keyCode) await db.collection("keys").doc(keyCode).update({ status: "EXPIRED" }).catch(() => {});
+        if (uid) await db.collection("user_sessions").doc(uid).update({ status: "EXPIRED" }).catch(() => {});
       } catch (e) {}
     }
   </script>
