@@ -74,7 +74,6 @@
 
     h1, h2, h3, .brand { font-family: var(--font-head); letter-spacing: 0.04em; }
 
-    /* Floating Circular Timer + Bypass + Resize */
     .floating-hud-wrapper {
       position: fixed;
       top: 10px;
@@ -211,7 +210,6 @@
       text-align: center;
     }
 
-    /* Expiry Modal */
     .expiry-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -629,7 +627,6 @@
   <div class="orb orb-y"></div>
   <div id="toast-wrap" class="toast-wrap"></div>
 
-  <!-- Floating Circular Timer: Click -> BYPASS option, Double Tap -> Resize -->
   <div id="floating-timer-hud" class="floating-hud-wrapper hidden">
     <div
       id="circular-timer-orb"
@@ -638,7 +635,7 @@
       onclick="handleOrbClick()"
       ondblclick="handleOrbDoubleTap()"
     >
-      <span id="orb-game-tag" class="orb-tag-mini hidden">GAME</span>
+      <span id="orb-game-tag" class="orb-tag-mini hidden">APP</span>
       <span id="orb-time-text" class="orb-time-text">00:00:00</span>
       <span class="orb-sub-dot"></span>
     </div>
@@ -658,7 +655,6 @@
     </div>
   </div>
 
-  <!-- Expiry Modal -->
   <div id="expiry-warning-modal" class="expiry-modal-backdrop hidden">
     <div class="expiry-modal-box">
       <div class="warn-icon-ring">&#9888;</div>
@@ -672,7 +668,6 @@
     </div>
   </div>
 
-  <!-- Topbar V3 -->
   <header class="card topbar">
     <div class="brand">9X PANEL MIG FF <span>V3</span></div>
 
@@ -680,8 +675,6 @@
       <option value="en" selected>English</option>
       <option value="hi">Hindi (हिन्दी)</option>
       <option value="hinglish">Hinglish</option>
-      <option value="bn">Bengali (বাংলা)</option>
-      <option value="it">Italian (Italiano)</option>
     </select>
   </header>
 
@@ -691,7 +684,6 @@
       <span id="t-expired-desc">Don't use ban risk — Ban risk. Contact your seller to buy key.</span>
     </div>
 
-    <!-- Key Login Section -->
     <section id="key-login-section" class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
         <div>
@@ -731,7 +723,6 @@
       <div id="user-feedback" class="msg-box hidden"></div>
     </section>
 
-    <!-- Active License Timer Card -->
     <section id="active-license-card" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
         <div>
@@ -766,13 +757,12 @@
       <div class="proxy-footer-tag">vpn proxy by salaar</div>
     </section>
 
-    <!-- Device Games Selector + Connect VPN Card -->
     <section id="launcher-card" class="card launcher-card">
       <div id="launcher-lock" class="lock-layer">
         <div>
           <div style="font-size:2rem; margin-bottom:0.4rem;">&#128274;</div>
           <h3 id="t-lock-title" class="text-yellow">LAUNCHER LOCKED</h3>
-          <p id="t-lock-desc" class="muted" style="margin-top:0.3rem;">Verify a valid key first to load games and connect VPN.</p>
+          <p id="t-lock-desc" class="muted" style="margin-top:0.3rem;">Verify a valid key first to load games/apps and connect VPN.</p>
         </div>
       </div>
 
@@ -791,19 +781,18 @@
 
       <div id="device-games-grid" class="games-grid"></div>
 
-      <!-- Connect VPN + Open Selected Game -->
       <div class="vpn-bar" style="margin-top:1.1rem; margin-bottom:0;">
         <div class="vpn-meta">
           <div class="vpn-title-row">
             <strong id="t-vpn-label" style="font-family:var(--font-head); font-size:0.85rem;">CONNECT VPN</strong>
             <span id="vpn-state-badge" class="badge b-muted">DISCONNECTED</span>
           </div>
-          <span id="vpn-sub-status" class="muted">Connect VPN ke baad selected game open hoga</span>
+          <span id="vpn-sub-status" class="muted">Connect VPN ke baad selected game/app open hoga</span>
         </div>
         <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
           <button id="vpn-toggle-btn" class="btn btn-yellow" disabled onclick="toggleVpnConnection()">CONNECT VPN</button>
           <button id="open-selected-game-btn" class="btn btn-green" disabled onclick="openSelectedGame()">
-            OPEN SELECTED GAME
+            OPEN SELECTED
           </button>
         </div>
       </div>
@@ -941,7 +930,7 @@
         mins: "MINUTES",
         secs: "SECONDS",
         lockTitle: "LAUNCHER LOCKED",
-        lockDesc: "Verify a valid key first to load games and connect VPN.",
+        lockDesc: "Verify a valid key first to load games/apps and connect VPN.",
         launcherHeading: "SELECT GAMES",
         selectGamesBtn: "SELECT GAMES",
         vpnLabel: "CONNECT VPN",
@@ -950,13 +939,13 @@
         vpnConnected: "CONNECTED",
         vpnConnectBtn: "CONNECT VPN",
         vpnDisconnectBtn: "DISCONNECT VPN",
-        vpnSubOff: "Connect VPN ke baad selected game open hoga",
-        vpnSubOn: "VPN Connected — Ready to open selected game",
-        openSelectedBtn: "OPEN SELECTED GAME",
+        vpnSubOff: "Connect VPN ke baad selected game/app open hoga",
+        vpnSubOn: "VPN Connected — Ready to open selected game/app",
+        openSelectedBtn: "OPEN SELECTED",
         archLbl: "ARCH",
         devLbl: "DEVICE",
         selLbl: "SELECTED",
-        keyActivatedMsg: "Key verified! Timer started — tap SELECT GAMES and CONNECT VPN.",
+        keyActivatedMsg: "Key verified! Timer started — tap SELECT GAMES.",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       },
       hi: {
@@ -975,7 +964,7 @@
         mins: "मिनट",
         secs: "सेकंड",
         lockTitle: "लॉन्चर लॉक है",
-        lockDesc: "गेम लोड करने और VPN कनेक्ट करने के लिए पहले वैध की वेरीफाई करें।",
+        lockDesc: "गेम/ऐप्स लोड करने और VPN कनेक्ट करने के लिए पहले वैध की वेरीफाई करें।",
         launcherHeading: "गेम चुनें",
         selectGamesBtn: "गेम चुनें",
         vpnLabel: "वीपीएन कनेक्ट करें",
@@ -984,13 +973,13 @@
         vpnConnected: "कनेक्टेड",
         vpnConnectBtn: "वीपीएन कनेक्ट करें",
         vpnDisconnectBtn: "वीपीएन डिस्कनेक्ट करें",
-        vpnSubOff: "VPN कनेक्ट करने के बाद चुना गया गेम खुलेगा",
-        vpnSubOn: "VPN कनेक्टेड — चुना गया गेम खोलने के लिए तैयार",
-        openSelectedBtn: "चुना गया गेम खोलें",
+        vpnSubOff: "VPN कनेक्ट करने के बाद चुना गया गेम/ऐप खुलेगा",
+        vpnSubOn: "VPN कनेक्टेड — चुना गया गेम/ऐप खोलने के लिए तैयार",
+        openSelectedBtn: "चुना गया खोलें",
         archLbl: "आर्किटेक्चर",
         devLbl: "डिवाइस",
         selLbl: "चुना गया",
-        keyActivatedMsg: "की वेरीफाई हो गई! टाइमर शुरू — गेम चुनें और वीपीएन कनेक्ट करें।",
+        keyActivatedMsg: "की वेरीफाई हो गई! टाइमर शुरू — गेम चुनें।",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       },
       hinglish: {
@@ -1009,7 +998,7 @@
         mins: "MINUTES",
         secs: "SECONDS",
         lockTitle: "LAUNCHER LOCKED",
-        lockDesc: "Games load aur VPN connect karne ke liye pehle valid key verify karein.",
+        lockDesc: "Games/apps load aur VPN connect karne ke liye pehle valid key verify karein.",
         launcherHeading: "SELECT GAMES",
         selectGamesBtn: "SELECT GAMES",
         vpnLabel: "CONNECT VPN",
@@ -1018,13 +1007,13 @@
         vpnConnected: "CONNECTED",
         vpnConnectBtn: "CONNECT VPN",
         vpnDisconnectBtn: "DISCONNECT VPN",
-        vpnSubOff: "Connect VPN ke baad selected game open hoga",
-        vpnSubOn: "VPN Connected — Selected game open karne ke liye ready",
-        openSelectedBtn: "OPEN SELECTED GAME",
+        vpnSubOff: "Connect VPN ke baad selected game/app open hoga",
+        vpnSubOn: "VPN Connected — Selected game/app open karne ke liye ready",
+        openSelectedBtn: "OPEN SELECTED",
         archLbl: "ARCH",
         devLbl: "DEVICE",
         selLbl: "SELECTED",
-        keyActivatedMsg: "Key verified! Timer chal gaya — SELECT GAMES aur CONNECT VPN dabao.",
+        keyActivatedMsg: "Key verified! Timer chal gaya — SELECT GAMES dabao.",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       }
     };
@@ -1106,7 +1095,7 @@
       if (list.length > 0) {
         selectGameItem(list[0], 0);
       }
-      toast(`${list.length} game(s) loaded from device`);
+      toast(`${list.length} app(s) loaded`);
     }
 
     function renderDeviceGames(list) {
@@ -1119,8 +1108,8 @@
             <h3>${g.title}</h3>
             <div class="muted">pkg: ${g.pkg}</div>
           </div>
-          <button type="button" class="btn btn-sm btn-outline-y" onclick='event.stopPropagation(); selectGameAndOpen(${JSON.stringify(g)}, ${idx})'>
-            SELECT &amp; OPEN
+          <button type="button" class="btn btn-sm btn-green" onclick='event.stopPropagation(); selectGameAndOpen(${JSON.stringify(g)}, ${idx})'>
+            LAUNCH
           </button>
         </div>
       `).join("");
@@ -1253,7 +1242,7 @@
 
       msg.className = "msg-box msg-ok";
       msg.textContent = `Opening ${title} (${pkgName})...`;
-      window.location.href = `intent://#Intent;package=${pkgName};scheme=android-app;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3D${pkgName};end`;
+      window.location.href = `intent://#Intent;package=${pkgName};scheme=android-app;end`;
     }
 
     function toast(msg, isErr = false) {
