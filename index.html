@@ -756,26 +756,6 @@
             &#9654; OPEN FREE FIRE MAX
           </button>
         </div>
-
-        <div class="game-box">
-          <div>
-            <h3>FREE FIRE INDIA</h3>
-            <div class="muted">pkg: com.dts.freefireind</div>
-          </div>
-          <button id="btn-ffindia" class="btn btn-yellow btn-block" disabled onclick="launchGame('com.dts.freefireind', 'Free Fire India')">
-            &#9654; OPEN FREE FIRE INDIA
-          </button>
-        </div>
-
-        <div class="game-box">
-          <div>
-            <h3>FREE FIRE</h3>
-            <div class="muted">pkg: com.dts.freefireth</div>
-          </div>
-          <button id="btn-ff" class="btn btn-outline-y btn-block" disabled onclick="launchGame('com.dts.freefireth', 'Free Fire')">
-            &#9654; OPEN FREE FIRE
-          </button>
-        </div>
       </div>
 
       <div id="launcher-msg" class="msg-box msg-warn hidden"></div>
@@ -891,8 +871,6 @@
         devLbl: "DEVICE",
         apiLbl: "VPN API",
         openFfMax: "OPEN FREE FIRE MAX",
-        openFfIndia: "OPEN FREE FIRE INDIA",
-        openFf: "OPEN FREE FIRE",
         keyActivatedMsg: "Key activated! Exact key timer started and Game Launcher is unlocked.",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       },
@@ -927,8 +905,6 @@
         devLbl: "डिवाइस",
         apiLbl: "वीपीएन एपीआई",
         openFfMax: "ओपन फ्री फायर मैक्स",
-        openFfIndia: "ओपन फ्री फायर इंडिया",
-        openFf: "ओपन फ्री फायर",
         keyActivatedMsg: "की एक्टिवेट हो गई! की का असली टाइमर शुरू हो गया है।",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       },
@@ -963,8 +939,6 @@
         devLbl: "DEVICE",
         apiLbl: "VPN API",
         openFfMax: "OPEN FREE FIRE MAX",
-        openFfIndia: "OPEN FREE FIRE INDIA",
-        openFf: "OPEN FREE FIRE",
         keyActivatedMsg: "Key activate ho gayi! Exact key timer chalu hai aur Game Launcher unlock hai.",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       },
@@ -999,8 +973,6 @@
         devLbl: "ডিভাইস",
         apiLbl: "ভিপিএন এপিআই",
         openFfMax: "ওপেন ফ্রি ফায়ার ম্যাক্স",
-        openFfIndia: "ওপেন ফ্রি ফায়ার ইন্ডিয়া",
-        openFf: "ওপেন ফ্রি ফায়ার",
         keyActivatedMsg: "কী সক্রিয় হয়েছে! আসল কীর টাইমার শুরু হয়েছে।",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       },
@@ -1035,8 +1007,6 @@
         devLbl: "DISPOSITIVO",
         apiLbl: "API VPN",
         openFfMax: "APRI FREE FIRE MAX",
-        openFfIndia: "APRI FREE FIRE INDIA",
-        openFf: "APRI FREE FIRE",
         keyActivatedMsg: "Chiave attivata! Il timer esatto della chiave è partito e il Game Launcher è sbloccato.",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       }
@@ -1072,15 +1042,13 @@
         "t-arch-lbl": "archLbl",
         "t-dev-lbl": "devLbl",
         "t-api-lbl": "apiLbl",
-        "btn-ffmax": "openFfMax",
-        "btn-ffindia": "openFfIndia",
-        "btn-ff": "openFf"
+        "btn-ffmax": "openFfMax"
       };
 
       Object.keys(mapText).forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
-        if (id === "btn-ffmax" || id === "btn-ffindia" || id === "btn-ff") {
+        if (id === "btn-ffmax") {
           el.innerHTML = `&#9654; ${t(mapText[id])}`;
         } else {
           el.textContent = t(mapText[id]);
@@ -1352,9 +1320,7 @@
       document.getElementById("active-key-label").textContent = `${data.label || "VIP"} (${data.keyCode})`;
       document.getElementById("active-expiry-txt").textContent = new Date(expMs).toLocaleString();
 
-      ["btn-ffmax", "btn-ffindia", "btn-ff"].forEach((id) => {
-        document.getElementById(id).disabled = false;
-      });
+      document.getElementById("btn-ffmax").disabled = false;
 
       if (window.AndroidOverlay && typeof window.AndroidOverlay.startTimerOverlay === "function") {
         window.AndroidOverlay.startTimerOverlay(expMs, currentOrbSize);
@@ -1374,9 +1340,7 @@
       document.getElementById("launcher-lock").classList.remove("hidden");
       document.getElementById("floating-timer-hud").classList.add("hidden");
 
-      ["btn-ffmax", "btn-ffindia", "btn-ff"].forEach((id) => {
-        document.getElementById(id).disabled = true;
-      });
+      document.getElementById("btn-ffmax").disabled = true;
 
       if (window.AndroidOverlay && typeof window.AndroidOverlay.stopTimerOverlay === "function") {
         window.AndroidOverlay.stopTimerOverlay();
@@ -1448,7 +1412,7 @@
       const msg = document.getElementById("launcher-msg");
       msg.classList.remove("hidden");
 
-      activeLaunchedGameTag = pkgName.includes("freefiremax") ? "FF MAX" : "FF";
+      activeLaunchedGameTag = "FF MAX";
       const tagEl = document.getElementById("orb-game-tag");
       const orbEl = document.getElementById("circular-timer-orb");
       if (tagEl) {
