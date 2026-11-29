@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>9X PANEL MIG FF V3 // User Panel</title>
+  <title>9X KEY // User Panel</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -74,7 +74,7 @@
 
     h1, h2, h3, .brand { font-family: var(--font-head); letter-spacing: 0.04em; }
 
-    /* Floating Circular Timer + Bypass + Resize */
+    /* Floating Circular Timer */
     .floating-hud-wrapper {
       position: fixed;
       top: 10px;
@@ -153,34 +153,11 @@
       margin-top: 2px;
     }
 
-    .orb-proxy-label {
-      font-family: var(--font-head);
-      font-size: 0.65rem;
-      font-weight: 700;
-      color: var(--yellow);
-      background: rgba(8, 10, 14, 0.9);
-      border: 1px solid rgba(255, 215, 0, 0.3);
-      padding: 2px 8px;
-      border-radius: 999px;
-      letter-spacing: 0.03em;
-    }
-
-    .orb-menu-pop {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(10, 13, 18, 0.95);
-      border: 1px solid rgba(0, 255, 136, 0.4);
-      border-radius: 999px;
-      padding: 4px 10px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
-    }
-
     .orb-controls-bar {
       display: flex;
       align-items: center;
       gap: 6px;
-      background: rgba(10, 13, 18, 0.95);
+      background: rgba(10, 13, 18, 0.94);
       border: 1px solid rgba(255, 215, 0, 0.35);
       border-radius: 999px;
       padding: 4px 10px;
@@ -294,7 +271,7 @@
 
     .topbar {
       max-width: 960px;
-      margin: 4.5rem auto 1rem;
+      margin: 4.2rem auto 1rem;
       padding: 0.9rem 1.2rem;
       display: flex;
       align-items: center;
@@ -327,6 +304,7 @@
       gap: 1.25rem;
     }
 
+    /* Key Login Box (Clean Key Login Interface) */
     .login-box {
       background: var(--box);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -362,7 +340,9 @@
       outline: none;
     }
 
-    .key-input:focus { border-color: var(--yellow); }
+    .key-input:focus {
+      border-color: var(--yellow);
+    }
 
     .rem-row {
       display: flex;
@@ -502,15 +482,6 @@
       letter-spacing: 0.08em;
     }
 
-    .proxy-footer-tag {
-      margin-top: 0.75rem;
-      text-align: center;
-      font-family: var(--font-head);
-      font-size: 0.75rem;
-      color: var(--yellow);
-      letter-spacing: 0.04em;
-    }
-
     .vpn-bar {
       display: flex;
       align-items: center;
@@ -566,22 +537,21 @@
 
     .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.9rem;
-      margin-top: 0.85rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.95rem;
     }
 
     .game-box {
       background: rgba(9, 11, 15, 0.88);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1rem;
+      padding: 1.1rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.85rem;
       cursor: pointer;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, transform 0.15s ease;
     }
 
     .game-box.selected {
@@ -629,25 +599,12 @@
   <div class="orb orb-y"></div>
   <div id="toast-wrap" class="toast-wrap"></div>
 
-  <!-- Floating Circular Timer: Click -> BYPASS option, Double Tap -> Resize -->
+  <!-- Floating Circular Timer -->
   <div id="floating-timer-hud" class="floating-hud-wrapper hidden">
-    <div
-      id="circular-timer-orb"
-      class="circular-timer-orb"
-      title="Click for BYPASS option • Double tap to resize"
-      onclick="handleOrbClick()"
-      ondblclick="handleOrbDoubleTap()"
-    >
-      <span id="orb-game-tag" class="orb-tag-mini hidden">GAME</span>
+    <div id="circular-timer-orb" class="circular-timer-orb" title="Tap to adjust logo size" onclick="toggleOrbControls()">
+      <span id="orb-game-tag" class="orb-tag-mini hidden">FF MAX</span>
       <span id="orb-time-text" class="orb-time-text">00:00:00</span>
       <span class="orb-sub-dot"></span>
-    </div>
-
-    <div class="orb-proxy-label">vpn proxy by salaar</div>
-
-    <div id="orb-bypass-pop" class="orb-menu-pop hidden">
-      <button type="button" class="btn btn-sm btn-green" onclick="triggerBypassOption()">BYPASS</button>
-      <button type="button" class="btn btn-sm btn-ghost" onclick="toggleOrbControls()">RESIZE</button>
     </div>
 
     <div id="orb-controls-bar" class="orb-controls-bar hidden">
@@ -672,9 +629,9 @@
     </div>
   </div>
 
-  <!-- Topbar V3 -->
+  <!-- Topbar (User Panel Only) -->
   <header class="card topbar">
-    <div class="brand">9X PANEL MIG FF <span>V3</span></div>
+    <div class="brand">9X <span>KEY</span></div>
 
     <select id="lang-select" class="lang-select" aria-label="Select Language" onchange="setLanguage(this.value)">
       <option value="en" selected>English</option>
@@ -691,12 +648,12 @@
       <span id="t-expired-desc">Don't use ban risk — Ban risk. Contact your seller to buy key.</span>
     </div>
 
-    <!-- Key Login Section -->
+    <!-- Key Login Card -->
     <section id="key-login-section" class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
         <div>
           <h2 id="t-act-heading">KEY LOGIN</h2>
-          <p id="t-act-sub" class="muted">Enter your key to unlock and start timer</p>
+          <p id="t-act-sub" class="muted">Enter your key to start timer and select games</p>
         </div>
         <span id="user-session-badge" class="badge b-muted">CONNECTING...</span>
       </div>
@@ -731,7 +688,7 @@
       <div id="user-feedback" class="msg-box hidden"></div>
     </section>
 
-    <!-- Active License Timer Card -->
+    <!-- Active Timer Card -->
     <section id="active-license-card" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
         <div>
@@ -762,50 +719,83 @@
           <span id="t-cd-secs" class="cd-lbl">SECONDS</span>
         </div>
       </div>
-
-      <div class="proxy-footer-tag">vpn proxy by salaar</div>
     </section>
 
-    <!-- Device Games Selector + Connect VPN Card -->
+    <!-- Select Games & Connect VPN Card -->
     <section id="launcher-card" class="card launcher-card">
       <div id="launcher-lock" class="lock-layer">
         <div>
           <div style="font-size:2rem; margin-bottom:0.4rem;">&#128274;</div>
           <h3 id="t-lock-title" class="text-yellow">LAUNCHER LOCKED</h3>
-          <p id="t-lock-desc" class="muted" style="margin-top:0.3rem;">Verify a valid key first to load games and connect VPN.</p>
+          <p id="t-lock-desc" class="muted" style="margin-top:0.3rem;">Verify a valid key first to select games and connect VPN.</p>
         </div>
       </div>
 
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:0.85rem;">
-        <h2 id="t-launcher-heading">SELECT GAMES</h2>
-        <button id="select-games-btn" type="button" class="btn btn-green" disabled onclick="loadDeviceGames()">
-          SELECT GAMES
-        </button>
+      <h2 id="t-launcher-heading" style="margin-bottom:0.8rem;">SELECT GAMES</h2>
+
+      <div class="vpn-bar">
+        <div class="vpn-meta">
+          <div class="vpn-title-row">
+            <strong id="t-orb-setting-lbl" style="font-family:var(--font-head); font-size:0.85rem;">FLOATING TIMER LOGO SIZE</strong>
+            <span class="badge b-green">EXACT KEY TIMER</span>
+          </div>
+          <span id="t-orb-setting-sub" class="muted">Adjust circular timer from Flashlight dot (28px) to Camera size (76px)</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-ghost" onclick="setOrbSize(30)">Flashlight (30px)</button>
+          <button type="button" class="btn btn-sm btn-outline-y" onclick="setOrbSize(56)">Camera (56px)</button>
+          <button type="button" class="btn btn-sm btn-ghost" onclick="setOrbSize(70)">Large (70px)</button>
+        </div>
       </div>
 
       <div class="info-strip">
         <div><span id="t-arch-lbl">ARCH</span>: <strong id="arch-info" class="text-yellow">Detecting...</strong></div>
         <div><span id="t-dev-lbl">DEVICE</span>: <strong id="os-info" class="text-green">Detecting...</strong></div>
-        <div><span id="t-sel-lbl">SELECTED</span>: <strong id="selected-game-txt" class="text-yellow">None</strong></div>
+        <div><span id="t-sel-lbl">SELECTED</span>: <strong id="selected-game-txt" class="text-yellow">Free Fire MAX</strong></div>
       </div>
 
-      <div id="device-games-grid" class="games-grid"></div>
+      <div class="games-grid">
+        <div id="box-ffmax" class="game-box selected" onclick="selectGame('com.dts.freefiremax', 'Free Fire MAX', 'box-ffmax')">
+          <div>
+            <h3>FREE FIRE MAX</h3>
+            <div class="muted">pkg: com.dts.freefiremax</div>
+          </div>
+          <button id="btn-ffmax" class="btn btn-green btn-block" disabled onclick="event.stopPropagation(); launchGame('com.dts.freefiremax', 'Free Fire MAX', 'box-ffmax')">
+            &#9654; OPEN FREE FIRE MAX
+          </button>
+        </div>
 
-      <!-- Connect VPN + Open Selected Game -->
+        <div id="box-ffindia" class="game-box" onclick="selectGame('com.dts.freefireth', 'Free Fire India', 'box-ffindia')">
+          <div>
+            <h3>FREE FIRE INDIA</h3>
+            <div class="muted">pkg: com.dts.freefireth</div>
+          </div>
+          <button id="btn-ffindia" class="btn btn-yellow btn-block" disabled onclick="event.stopPropagation(); launchGame('com.dts.freefireth', 'Free Fire India', 'box-ffindia')">
+            &#9654; OPEN FREE FIRE INDIA
+          </button>
+        </div>
+
+        <div id="box-ff" class="game-box" onclick="selectGame('com.dts.freefireth', 'Free Fire', 'box-ff')">
+          <div>
+            <h3>FREE FIRE</h3>
+            <div class="muted">pkg: com.dts.freefireth</div>
+          </div>
+          <button id="btn-ff" class="btn btn-outline-y btn-block" disabled onclick="event.stopPropagation(); launchGame('com.dts.freefireth', 'Free Fire', 'box-ff')">
+            &#9654; OPEN FREE FIRE
+          </button>
+        </div>
+      </div>
+
+      <!-- Connect VPN Bar at Bottom -->
       <div class="vpn-bar" style="margin-top:1.1rem; margin-bottom:0;">
         <div class="vpn-meta">
           <div class="vpn-title-row">
             <strong id="t-vpn-label" style="font-family:var(--font-head); font-size:0.85rem;">CONNECT VPN</strong>
             <span id="vpn-state-badge" class="badge b-muted">DISCONNECTED</span>
           </div>
-          <span id="vpn-sub-status" class="muted">Connect VPN ke baad selected game open hoga</span>
+          <span id="vpn-sub-status" class="muted">Connect VPN ke saath selected game open hoga</span>
         </div>
-        <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
-          <button id="vpn-toggle-btn" class="btn btn-yellow" disabled onclick="toggleVpnConnection()">CONNECT VPN</button>
-          <button id="open-selected-game-btn" class="btn btn-green" disabled onclick="openSelectedGame()">
-            OPEN SELECTED GAME
-          </button>
-        </div>
+        <button id="vpn-toggle-btn" class="btn btn-yellow" disabled onclick="connectVpnAndOpenSelectedGame()">CONNECT VPN</button>
       </div>
 
       <div id="launcher-msg" class="msg-box msg-warn hidden"></div>
@@ -843,9 +833,9 @@
     let vpnConnected = false;
     let currentLang = "en";
     let currentOrbSize = 56;
-    let orbClickTimer = null;
-    let selectedGame = null;
-    let installedGamesList = [];
+    let selectedGamePkg = "com.dts.freefiremax";
+    let selectedGameTitle = "Free Fire MAX";
+    let selectedGameBoxId = "box-ffmax";
 
     function setOrbSize(px) {
       const clamped = Math.min(76, Math.max(28, Number(px) || 56));
@@ -868,31 +858,6 @@
     function toggleOrbControls() {
       const bar = document.getElementById("orb-controls-bar");
       if (bar) bar.classList.toggle("hidden");
-    }
-
-    function handleOrbClick() {
-      if (orbClickTimer) clearTimeout(orbClickTimer);
-      orbClickTimer = setTimeout(() => {
-        const pop = document.getElementById("orb-bypass-pop");
-        if (pop) pop.classList.toggle("hidden");
-      }, 220);
-    }
-
-    function handleOrbDoubleTap() {
-      if (orbClickTimer) {
-        clearTimeout(orbClickTimer);
-        orbClickTimer = null;
-      }
-      document.getElementById("orb-bypass-pop").classList.add("hidden");
-      toggleOrbControls();
-    }
-
-    function triggerBypassOption() {
-      document.getElementById("orb-bypass-pop").classList.add("hidden");
-      if (window.AndroidBridge && typeof window.AndroidBridge.runBypass === "function") {
-        window.AndroidBridge.runBypass(selectedGame ? selectedGame.pkg : "");
-      }
-      toast("BYPASS option triggered");
     }
 
     function closeExpiryModalAndFocusInput() {
@@ -929,7 +894,7 @@
         expiredTitle: "WARNING:",
         expiredDesc: "Don't use ban risk — Ban risk. Contact your seller to buy key.",
         actHeading: "KEY LOGIN",
-        actSub: "Enter your key to unlock and start timer",
+        actSub: "Enter your key to start timer and select games",
         remKey: "Remember my key",
         keyPlaceholder: "ENTER KEY HERE (e.g. VIP-1DAY-9X2A)",
         activateBtn: "VERIFY KEY",
@@ -941,29 +906,32 @@
         mins: "MINUTES",
         secs: "SECONDS",
         lockTitle: "LAUNCHER LOCKED",
-        lockDesc: "Verify a valid key first to load games and connect VPN.",
+        lockDesc: "Verify a valid key first to select games and connect VPN.",
         launcherHeading: "SELECT GAMES",
-        selectGamesBtn: "SELECT GAMES",
+        orbSettingLbl: "FLOATING TIMER LOGO SIZE",
+        orbSettingSub: "Adjust circular timer from Flashlight dot (28px) to Camera size (76px)",
         vpnLabel: "CONNECT VPN",
         vpnDisconnected: "DISCONNECTED",
         vpnConnecting: "CONNECTING...",
         vpnConnected: "CONNECTED",
         vpnConnectBtn: "CONNECT VPN",
         vpnDisconnectBtn: "DISCONNECT VPN",
-        vpnSubOff: "Connect VPN ke baad selected game open hoga",
-        vpnSubOn: "VPN Connected — Ready to open selected game",
-        openSelectedBtn: "OPEN SELECTED GAME",
+        vpnSubOff: "Connect VPN ke saath selected game open hoga",
+        vpnSubOn: "VPN Connected — Launching selected game...",
         archLbl: "ARCH",
         devLbl: "DEVICE",
         selLbl: "SELECTED",
-        keyActivatedMsg: "Key verified! Timer started — tap SELECT GAMES and CONNECT VPN.",
+        openFfMax: "OPEN FREE FIRE MAX",
+        openFfIndia: "OPEN FREE FIRE INDIA",
+        openFf: "OPEN FREE FIRE",
+        keyActivatedMsg: "Key verified! Timer started — select game or tap CONNECT VPN.",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       },
       hi: {
         expiredTitle: "वार्निंग:",
         expiredDesc: "Don't use ban risk — Ban risk. Contact your seller to buy key.",
         actHeading: "की लॉगिन",
-        actSub: "टाइमर शुरू करने और अनलॉक करने के लिए की डालें",
+        actSub: "टाइमर शुरू करने और गेम चुनने के लिए की डालें",
         remKey: "मेरी की याद रखें",
         keyPlaceholder: "यहाँ की डालें (उदा. VIP-1DAY-9X2A)",
         activateBtn: "की वेरीफाई करें",
@@ -975,29 +943,32 @@
         mins: "मिनट",
         secs: "सेकंड",
         lockTitle: "लॉन्चर लॉक है",
-        lockDesc: "गेम लोड करने और VPN कनेक्ट करने के लिए पहले वैध की वेरीफाई करें।",
+        lockDesc: "गेम चुनने और VPN कनेक्ट करने के लिए पहले वैध की वेरीफाई करें।",
         launcherHeading: "गेम चुनें",
-        selectGamesBtn: "गेम चुनें",
+        orbSettingLbl: "फ्लोटिंग टाइमर लोगो साइज़",
+        orbSettingSub: "गोल टाइमर को फ्लैशलाइट डॉट (28px) से कैमरा साइज़ (76px) तक एडजस्ट करें",
         vpnLabel: "वीपीएन कनेक्ट करें",
         vpnDisconnected: "डिस्कनेक्टेड",
         vpnConnecting: "कनेक्ट हो रहा है...",
         vpnConnected: "कनेक्टेड",
         vpnConnectBtn: "वीपीएन कनेक्ट करें",
         vpnDisconnectBtn: "वीपीएन डिस्कनेक्ट करें",
-        vpnSubOff: "VPN कनेक्ट करने के बाद चुना गया गेम खुलेगा",
-        vpnSubOn: "VPN कनेक्टेड — चुना गया गेम खोलने के लिए तैयार",
-        openSelectedBtn: "चुना गया गेम खोलें",
+        vpnSubOff: "वीपीएन कनेक्ट करते ही चुना गया गेम खुलेगा",
+        vpnSubOn: "वीपीएन कनेक्टेड — चुना गया गेम खुल रहा है...",
         archLbl: "आर्किटेक्चर",
         devLbl: "डिवाइस",
         selLbl: "चुना गया",
-        keyActivatedMsg: "की वेरीफाई हो गई! टाइमर शुरू — गेम चुनें और वीपीएन कनेक्ट करें।",
+        openFfMax: "ओपन फ्री फायर मैक्स",
+        openFfIndia: "ओपन फ्री फायर इंडिया",
+        openFf: "ओपन फ्री फायर",
+        keyActivatedMsg: "की वेरीफाई हो गई! टाइमर शुरू है — गेम चुनें या वीपीएन कनेक्ट करें।",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       },
       hinglish: {
         expiredTitle: "WARNING:",
         expiredDesc: "Don't use ban risk — Ban risk. Contact your seller to buy key.",
         actHeading: "KEY LOGIN",
-        actSub: "Key verify karke timer chalao",
+        actSub: "Key verify karke timer chalao aur game select karo",
         remKey: "Remember my key",
         keyPlaceholder: "YAHAN KEY DALEIN (e.g. VIP-1DAY-9X2A)",
         activateBtn: "VERIFY KEY",
@@ -1009,22 +980,99 @@
         mins: "MINUTES",
         secs: "SECONDS",
         lockTitle: "LAUNCHER LOCKED",
-        lockDesc: "Games load aur VPN connect karne ke liye pehle valid key verify karein.",
+        lockDesc: "Game select aur VPN connect karne ke liye pehle valid key verify karein.",
         launcherHeading: "SELECT GAMES",
-        selectGamesBtn: "SELECT GAMES",
+        orbSettingLbl: "FLOATING TIMER LOGO SIZE",
+        orbSettingSub: "Gol timer ko Flashlight dot (28px) se Camera size (76px) tak adjust karein",
         vpnLabel: "CONNECT VPN",
         vpnDisconnected: "DISCONNECTED",
         vpnConnecting: "CONNECTING...",
         vpnConnected: "CONNECTED",
         vpnConnectBtn: "CONNECT VPN",
         vpnDisconnectBtn: "DISCONNECT VPN",
-        vpnSubOff: "Connect VPN ke baad selected game open hoga",
-        vpnSubOn: "VPN Connected — Selected game open karne ke liye ready",
-        openSelectedBtn: "OPEN SELECTED GAME",
+        vpnSubOff: "Connect VPN dabate hi selected game open hoga",
+        vpnSubOn: "VPN Connected — Selected game open ho raha hai...",
         archLbl: "ARCH",
         devLbl: "DEVICE",
         selLbl: "SELECTED",
-        keyActivatedMsg: "Key verified! Timer chal gaya — SELECT GAMES aur CONNECT VPN dabao.",
+        openFfMax: "OPEN FREE FIRE MAX",
+        openFfIndia: "OPEN FREE FIRE INDIA",
+        openFf: "OPEN FREE FIRE",
+        keyActivatedMsg: "Key verified! Timer chal gaya — game select karo ya CONNECT VPN dabao.",
+        timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
+      },
+      bn: {
+        expiredTitle: "WARNING:",
+        expiredDesc: "Don't use ban risk — Ban risk. Contact your seller to buy key.",
+        actHeading: "কী লগইন",
+        actSub: "টাইমার শুরু করতে ও গেম সিলেক্ট করতে কী দিন",
+        remKey: "কী মনে রাখুন",
+        keyPlaceholder: "এখানে কী লিখুন (যেমন VIP-1DAY-9X2A)",
+        activateBtn: "কী ভেরিফাই করুন",
+        closeBtn: "বন্ধ করুন",
+        activeBadge: "সক্রিয় লাইসেন্স",
+        expiresAtLbl: "মেয়াদ শেষ",
+        days: "দিন",
+        hours: "ঘণ্টা",
+        mins: "মিনিট",
+        secs: "সেকেন্ড",
+        lockTitle: "লঞ্চার লক করা আছে",
+        lockDesc: "গেম সিলেক্ট ও VPN কানেক্ট করতে আগে বৈধ কী ভেরিফাই করুন।",
+        launcherHeading: "গেম সিলেক্ট করুন",
+        orbSettingLbl: "ফ্লোটিং টাইমার লোগো সাইজ",
+        orbSettingSub: "গোল টাইমার ফ্ল্যাশলাইট ডট (28px) থেকে ক্যামেরা সাইজ (76px) পর্যন্ত ছোট-বড় করুন",
+        vpnLabel: "কানেক্ট VPN",
+        vpnDisconnected: "সংযোগ বিচ্ছিন্ন",
+        vpnConnecting: "সংযুক্ত হচ্ছে...",
+        vpnConnected: "সংযুক্ত",
+        vpnConnectBtn: "কানেক্ট VPN",
+        vpnDisconnectBtn: "ডিসকানেক্ট VPN",
+        vpnSubOff: "VPN কানেক্ট করলেই সিলেক্ট করা গেম ওপেন হবে",
+        vpnSubOn: "VPN কানেক্টেড — সিলেক্ট করা গেম ওপেন হচ্ছে...",
+        archLbl: "আর্কিটেকচার",
+        devLbl: "ডিভাইস",
+        selLbl: "সিলেক্টেড",
+        openFfMax: "ওপেন ফ্রি ফায়ার ম্যাক্স",
+        openFfIndia: "ওপেন ফ্রি ফায়ার ইন্ডিয়া",
+        openFf: "ওপেন ফ্রি ফায়ার",
+        keyActivatedMsg: "কী ভেরিফাই হয়েছে! টাইমার শুরু — গেম সিলেক্ট করুন বা VPN কানেক্ট করুন।",
+        timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
+      },
+      it: {
+        expiredTitle: "WARNING:",
+        expiredDesc: "Don't use ban risk — Ban risk. Contact your seller to buy key.",
+        actHeading: "LOGIN CHIAVE",
+        actSub: "Inserisci la chiave per avviare il timer e selezionare i giochi",
+        remKey: "Ricorda la mia chiave",
+        keyPlaceholder: "INSERISCI CHIAVE QUI (es. VIP-1DAY-9X2A)",
+        activateBtn: "VERIFICA CHIAVE",
+        closeBtn: "CHIUDI",
+        activeBadge: "LICENZA ATTIVA",
+        expiresAtLbl: "SCADE IL",
+        days: "GIORNI",
+        hours: "ORE",
+        mins: "MINUTI",
+        secs: "SECONDI",
+        lockTitle: "LAUNCHER BLOCCATO",
+        lockDesc: "Verifica prima una chiave valida per selezionare i giochi e connettere la VPN.",
+        launcherHeading: "SELEZIONA GIOCHI",
+        orbSettingLbl: "DIMENSIONE LOGO TIMER FLOTTANTE",
+        orbSettingSub: "Regola il timer circolare da punto flash (28px) a fotocamera (76px)",
+        vpnLabel: "CONNETTI VPN",
+        vpnDisconnected: "DISCONNESSO",
+        vpnConnecting: "CONNESSIONE...",
+        vpnConnected: "CONNESSO",
+        vpnConnectBtn: "CONNETTI VPN",
+        vpnDisconnectBtn: "DISCONNETTI VPN",
+        vpnSubOff: "Connettendo la VPN si aprirà il gioco selezionato",
+        vpnSubOn: "VPN Connessa — Apertura gioco selezionato...",
+        archLbl: "ARCH",
+        devLbl: "DISPOSITIVO",
+        selLbl: "SELEZIONATO",
+        openFfMax: "APRI FREE FIRE MAX",
+        openFfIndia: "APRI FREE FIRE INDIA",
+        openFf: "APRI FREE FIRE",
+        keyActivatedMsg: "Chiave verificata! Timer avviato — seleziona il gioco o tocca CONNETTI VPN.",
         timerEndedToast: "WARNING: Don't use ban risk. Contact your seller to buy key."
       }
     };
@@ -1054,91 +1102,42 @@
         "t-lock-title": "lockTitle",
         "t-lock-desc": "lockDesc",
         "t-launcher-heading": "launcherHeading",
-        "select-games-btn": "selectGamesBtn",
+        "t-orb-setting-lbl": "orbSettingLbl",
+        "t-orb-setting-sub": "orbSettingSub",
         "t-vpn-label": "vpnLabel",
         "t-arch-lbl": "archLbl",
         "t-dev-lbl": "devLbl",
-        "t-sel-lbl": "selLbl"
+        "t-sel-lbl": "selLbl",
+        "btn-ffmax": "openFfMax",
+        "btn-ffindia": "openFfIndia",
+        "btn-ff": "openFf"
       };
 
       Object.keys(mapText).forEach((id) => {
         const el = document.getElementById(id);
-        if (el) el.textContent = t(mapText[id]);
+        if (!el) return;
+        if (id === "btn-ffmax" || id === "btn-ffindia" || id === "btn-ff") {
+          el.innerHTML = `&#9654; ${t(mapText[id])}`;
+        } else {
+          el.textContent = t(mapText[id]);
+        }
       });
 
       document.getElementById("user-key-input").placeholder = t("keyPlaceholder");
       updateVpnUi();
-      updateOpenSelectedButtonLabel();
     }
 
-    function updateOpenSelectedButtonLabel() {
-      const btn = document.getElementById("open-selected-game-btn");
-      if (!btn) return;
-      if (selectedGame && selectedGame.title) {
-        btn.textContent = `OPEN ${selectedGame.title.toUpperCase()}`;
-      } else {
-        btn.textContent = t("openSelectedBtn");
-      }
-    }
+    function selectGame(pkg, title, boxId) {
+      selectedGamePkg = pkg;
+      selectedGameTitle = title;
+      selectedGameBoxId = boxId;
 
-    function loadDeviceGames() {
-      let list = [];
-      try {
-        if (window.AndroidApp && typeof window.AndroidApp.getInstalledGames === "function") {
-          const raw = window.AndroidApp.getInstalledGames();
-          const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            list = parsed;
-          }
-        }
-      } catch (e) {}
-
-      if (list.length === 0) {
-        list = [
-          { title: "Free Fire MAX", pkg: "com.dts.freefiremax" },
-          { title: "Free Fire", pkg: "com.dts.freefireth" },
-          { title: "Subway Surfers", pkg: "com.kiloo.subwaysurf" }
-        ];
-      }
-
-      installedGamesList = list;
-      renderDeviceGames(list);
-      if (list.length > 0) {
-        selectGameItem(list[0], 0);
-      }
-      toast(`${list.length} game(s) loaded from device`);
-    }
-
-    function renderDeviceGames(list) {
-      const grid = document.getElementById("device-games-grid");
-      if (!grid) return;
-
-      grid.innerHTML = list.map((g, idx) => `
-        <div id="game-card-${idx}" class="game-box ${selectedGame && selectedGame.pkg === g.pkg ? "selected" : ""}" onclick='selectGameItem(${JSON.stringify(g)}, ${idx})'>
-          <div>
-            <h3>${g.title}</h3>
-            <div class="muted">pkg: ${g.pkg}</div>
-          </div>
-          <button type="button" class="btn btn-sm btn-outline-y" onclick='event.stopPropagation(); selectGameAndOpen(${JSON.stringify(g)}, ${idx})'>
-            SELECT &amp; OPEN
-          </button>
-        </div>
-      `).join("");
-    }
-
-    function selectGameItem(gameObj, idx) {
-      selectedGame = gameObj;
-      document.getElementById("selected-game-txt").textContent = gameObj.title;
-      document.querySelectorAll(".game-box").forEach((el, i) => {
-        el.classList.toggle("selected", i === idx);
+      ["box-ffmax", "box-ffindia", "box-ff"].forEach((id) => {
+        const box = document.getElementById(id);
+        if (box) box.classList.toggle("selected", id === boxId);
       });
-      document.getElementById("open-selected-game-btn").disabled = !currentExpiresAtMs;
-      updateOpenSelectedButtonLabel();
-    }
 
-    function selectGameAndOpen(gameObj, idx) {
-      selectGameItem(gameObj, idx);
-      openSelectedGame();
+      document.getElementById("selected-game-txt").textContent = title;
     }
 
     function updateVpnUi() {
@@ -1161,7 +1160,7 @@
       }
     }
 
-    async function toggleVpnConnection() {
+    async function connectVpnAndOpenSelectedGame() {
       if (!currentExpiresAtMs || Date.now() >= currentExpiresAtMs) {
         lockLauncher(true);
         return;
@@ -1176,10 +1175,6 @@
       badge.className = "badge b-yellow";
 
       try {
-        if (window.AndroidApp && typeof window.AndroidApp.requestVpnPermission === "function" && targetConnect) {
-          window.AndroidApp.requestVpnPermission();
-        }
-
         if (OFFICIAL_VPN_API.enabled && OFFICIAL_VPN_API.endpoint) {
           const res = await fetch(OFFICIAL_VPN_API.endpoint, {
             method: "POST",
@@ -1189,7 +1184,7 @@
             },
             body: JSON.stringify({
               action: targetConnect ? "connect" : "disconnect",
-              packageName: selectedGame ? selectedGame.pkg : ""
+              packageName: selectedGamePkg
             })
           });
           if (!res.ok) throw new Error("VPN API request failed");
@@ -1199,61 +1194,19 @@
 
         vpnConnected = targetConnect;
         updateVpnUi();
-        toast(vpnConnected ? "VPN Connected" : "VPN Disconnected");
+
+        if (vpnConnected) {
+          toast(`VPN Connected — Opening ${selectedGameTitle}`);
+          launchGame(selectedGamePkg, selectedGameTitle, selectedGameBoxId);
+        } else {
+          toast("VPN Disconnected");
+        }
       } catch (err) {
         updateVpnUi();
         toast(err.message || "VPN toggle failed", true);
       } finally {
         btn.disabled = false;
       }
-    }
-
-    function openSelectedGame() {
-      if (!currentExpiresAtMs || Date.now() >= currentExpiresAtMs) {
-        lockLauncher(true);
-        return;
-      }
-
-      if (!selectedGame) {
-        loadDeviceGames();
-      }
-      if (!selectedGame) return;
-
-      const pkgName = selectedGame.pkg;
-      const title = selectedGame.title;
-      const msg = document.getElementById("launcher-msg");
-      msg.classList.remove("hidden");
-
-      const tagEl = document.getElementById("orb-game-tag");
-      const orbEl = document.getElementById("circular-timer-orb");
-      if (tagEl) {
-        tagEl.textContent = title.toUpperCase().slice(0, 8);
-        tagEl.classList.remove("hidden");
-      }
-      if (orbEl) orbEl.classList.add("game-mode");
-      document.getElementById("floating-timer-hud").classList.remove("hidden");
-
-      if (window.AndroidOverlay && typeof window.AndroidOverlay.showOverGame === "function") {
-        window.AndroidOverlay.showOverGame(pkgName, currentOrbSize, currentExpiresAtMs);
-      }
-
-      if (window.AndroidApp && typeof window.AndroidApp.launchPackage === "function") {
-        msg.className = "msg-box msg-ok";
-        msg.textContent = `Opening ${title} (${pkgName})...`;
-        window.AndroidApp.launchPackage(pkgName);
-        return;
-      }
-
-      const isAndroid = /Android/i.test(navigator.userAgent || "");
-      if (!isAndroid) {
-        msg.className = "msg-box msg-warn";
-        msg.textContent = `${title} (${pkgName}) can only be launched on an Android device.`;
-        return;
-      }
-
-      msg.className = "msg-box msg-ok";
-      msg.textContent = `Opening ${title} (${pkgName})...`;
-      window.location.href = `intent://#Intent;package=${pkgName};scheme=android-app;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3D${pkgName};end`;
     }
 
     function toast(msg, isErr = false) {
@@ -1310,10 +1263,10 @@
 
       let devId = "DEV-WEB";
       try {
-        devId = localStorage.getItem("panel_9x_v3_dev") || ("DEV-" + Math.random().toString(36).substring(2, 8).toUpperCase());
-        localStorage.setItem("panel_9x_v3_dev", devId);
-        const rem = localStorage.getItem("panel_9x_v3_rem");
-        const savedKey = localStorage.getItem("panel_9x_v3_key");
+        devId = localStorage.getItem("panel_9x_dev") || ("DEV-" + Math.random().toString(36).substring(2, 8).toUpperCase());
+        localStorage.setItem("panel_9x_dev", devId);
+        const rem = localStorage.getItem("panel_9x_rem");
+        const savedKey = localStorage.getItem("panel_9x_saved_key");
         if (rem === "false") document.getElementById("remember-key-chk").checked = false;
         if (savedKey && rem !== "false") document.getElementById("user-key-input").value = savedKey;
       } catch (e) {}
@@ -1366,11 +1319,11 @@
 
       try {
         if (remChecked) {
-          localStorage.setItem("panel_9x_v3_key", rawKey);
-          localStorage.setItem("panel_9x_v3_rem", "true");
+          localStorage.setItem("panel_9x_saved_key", rawKey);
+          localStorage.setItem("panel_9x_rem", "true");
         } else {
-          localStorage.removeItem("panel_9x_v3_key");
-          localStorage.setItem("panel_9x_v3_rem", "false");
+          localStorage.removeItem("panel_9x_saved_key");
+          localStorage.setItem("panel_9x_rem", "false");
         }
       } catch (e) {}
 
@@ -1474,13 +1427,9 @@
       document.getElementById("active-key-label").textContent = `${data.label || "VIP"} (${data.keyCode})`;
       document.getElementById("active-expiry-txt").textContent = new Date(expMs).toLocaleString();
 
-      document.getElementById("select-games-btn").disabled = false;
-      document.getElementById("vpn-toggle-btn").disabled = false;
-      document.getElementById("open-selected-game-btn").disabled = !selectedGame;
-
-      if (installedGamesList.length === 0) {
-        loadDeviceGames();
-      }
+      ["btn-ffmax", "btn-ffindia", "btn-ff", "vpn-toggle-btn"].forEach((id) => {
+        document.getElementById(id).disabled = false;
+      });
 
       if (window.AndroidOverlay && typeof window.AndroidOverlay.startTimerOverlay === "function") {
         window.AndroidOverlay.startTimerOverlay(expMs, currentOrbSize);
@@ -1500,9 +1449,9 @@
       document.getElementById("floating-timer-hud").classList.add("hidden");
       document.getElementById("key-login-section").classList.remove("hidden");
 
-      document.getElementById("select-games-btn").disabled = true;
-      document.getElementById("vpn-toggle-btn").disabled = true;
-      document.getElementById("open-selected-game-btn").disabled = true;
+      ["btn-ffmax", "btn-ffindia", "btn-ff", "vpn-toggle-btn"].forEach((id) => {
+        document.getElementById(id).disabled = true;
+      });
 
       if (window.AndroidOverlay && typeof window.AndroidOverlay.stopTimerOverlay === "function") {
         window.AndroidOverlay.stopTimerOverlay();
@@ -1559,6 +1508,46 @@
           await db.collection("user_sessions").doc(uid).update({ status: "EXPIRED" }).catch(() => {});
         }
       } catch (e) {}
+    }
+
+    function launchGame(pkgName, title, boxId) {
+      if (!currentExpiresAtMs || Date.now() >= currentExpiresAtMs) {
+        lockLauncher(true);
+        return;
+      }
+
+      selectGame(pkgName, title, boxId || selectedGameBoxId);
+
+      const msg = document.getElementById("launcher-msg");
+      msg.classList.remove("hidden");
+
+      const gameTag = pkgName.includes("freefiremax") ? "FF MAX" : "FF";
+      const tagEl = document.getElementById("orb-game-tag");
+      const orbEl = document.getElementById("circular-timer-orb");
+      if (tagEl) {
+        tagEl.textContent = gameTag;
+        tagEl.classList.remove("hidden");
+      }
+      if (orbEl) {
+        orbEl.classList.add("game-mode");
+      }
+      document.getElementById("floating-timer-hud").classList.remove("hidden");
+
+      if (window.AndroidOverlay && typeof window.AndroidOverlay.showOverGame === "function") {
+        window.AndroidOverlay.showOverGame(pkgName, currentOrbSize, currentExpiresAtMs);
+      }
+
+      const isAndroid = /Android/i.test(navigator.userAgent || "");
+      if (!isAndroid) {
+        msg.className = "msg-box msg-warn";
+        msg.textContent = `${title} (${pkgName}) can only be launched on an Android device.`;
+        return;
+      }
+
+      msg.className = "msg-box msg-ok";
+      msg.textContent = `Launching ${title} (${pkgName})...`;
+
+      window.location.href = `intent://#Intent;package=${pkgName};scheme=android-app;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3D${pkgName};end`;
     }
   </script>
 </body>
