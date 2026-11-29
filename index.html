@@ -779,7 +779,7 @@
         <div class="game-box">
           <div>
             <h3>FREE FIRE MAX</h3>
-            <div class="muted">open=": com.dts.freefiremax.</div>
+            <div class="muted">pkg: com.dts.freefiremax</div>
           </div>
           <button id="btn-ffmax" class="btn btn-green btn-block" disabled onclick="launchGame('com.dts.freefiremax', 'Free Fire MAX')">
             &#9654; OPEN FREE FIRE MAX
@@ -789,9 +789,9 @@
         <div class="game-box">
           <div>
             <h3>FREE FIRE INDIA</h3>
-            <div class="muted">pkg: com.dts.freefireth</div>
+            <div class="muted">pkg: com.dts.freefireind</div>
           </div>
-          <button id="btn-ffindia" class="btn btn-yellow btn-block" disabled onclick="launchGame('com.dts.freefireth', 'Free Fire India')">
+          <button id="btn-ffindia" class="btn btn-yellow btn-block" disabled onclick="launchGame('com.dts.freefireind', 'Free Fire India')">
             &#9654; OPEN FREE FIRE INDIA
           </button>
         </div>
@@ -1464,6 +1464,9 @@
 
         vpnConnected = targetConnect;
         updateVpnUi();
+        if (window.AndroidApp && typeof window.AndroidApp.setVpnOverlay === "function") {
+          window.AndroidApp.setVpnOverlay(vpnConnected, currentExpiresAtMs || 0);
+        }
         toast(vpnConnected ? `${t("vpnLabel")}: ${t("vpnConnected")}` : `${t("vpnLabel")}: ${t("vpnDisconnected")}`);
       } catch (err) {
         updateVpnUi();
@@ -1825,6 +1828,13 @@
 
       if (window.AndroidOverlay && typeof window.AndroidOverlay.showOverGame === "function") {
         window.AndroidOverlay.showOverGame(pkgName, currentOrbSize, currentExpiresAtMs);
+      }
+
+      if (window.AndroidApp && typeof window.AndroidApp.launchPackage === "function") {
+        msg.className = "msg-box msg-ok";
+        msg.textContent = `Launching ${title} (${pkgName})...`;
+        window.AndroidApp.launchPackage(pkgName);
+        return;
       }
 
       const isAndroid = /Android/i.test(navigator.userAgent || "");
