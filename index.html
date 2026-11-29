@@ -342,6 +342,8 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
   <script>
+    const CONNECT_API_URL = "https://ninex9xi.onrender.com/connect";
+
     const firebaseConfig = {
       apiKey: "AIzaSyDrITJxbabeDWgRYcmeTjf4VZpwhWsn0QU",
       authDomain: "silver-xo.firebaseapp.com",
@@ -360,6 +362,13 @@
     let unsubSession = null;
 
     function getDeviceTag() {
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.getDeviceSerialId === "function") {
+          const serial = window.AndroidBridge.getDeviceSerialId();
+          if (serial) return serial;
+        }
+      } catch (e) {}
+
       try {
         let devId = localStorage.getItem("mig_9x_dev_id");
         if (!devId) {
@@ -408,17 +417,20 @@
       return 0;
     }
 
-    function durationToMs(val, unit) {
-      const n = Number(val) || 1;
-      const units = {
-        seconds: 1000,
-        minutes: 60 * 1000,
-        hours: 3600 * 1000,
-        days: 86400 * 1000,
-        months: 30 * 86400 * 1000,
-        years: 365 * 86400 * 1000
-      };
-      return n * (units[unit] || 86400 * 1000);
+    function parseDurationMs(payloadData) {
+      if (!payloadData) return 3600000;
+      if (payloadData.duration_ms) return Math.max(1000, Number(payloadData.duration_ms));
+      if (payloadData.duration) {
+        const val = Number(payloadData.duration);
+        return Math.max(1000, val > 1000000000 ? val : val * 1000);
+      }
+      if (payloadData.remaining_seconds) return Math.max(1000, Number(payloadData.remaining_seconds) * 1000);
+      if (payloadData.expiry) {
+        const exp = Number(payloadData.expiry);
+        const expMs = exp < 10000000000 ? exp * 1000 : exp;
+        return Math.max(1000, expMs - Date.now());
+      }
+      return 3600000;
     }
 
     auth.onAuthStateChanged((user) => {
@@ -457,6 +469,7 @@
       const btnEl = document.getElementById("verify-btn");
       const remChecked = document.getElementById("remember-chk").checked;
       const rawKey = inputEl.value.trim().toUpperCase();
+      const serial = getDeviceTag();
 
       if (!rawKey) {
         setMsg("Please enter 9X MIG license key!", "err");
@@ -488,54 +501,54 @@
 
       btnEl.disabled = true;
       btnEl.textContent = "VERIFYING...";
-      setMsg("Verifying 9X MIG key...", "warn");
+      setMsg("Connecting to 9X MIG server...", "warn");
 
       try {
-        const keyRef = db.collection("keys").doc(rawKey);
-        let expMs = 0;
-        let label = "9X MIG";
-
-        await db.runTransaction(async (tx) => {
-          const snap = await tx.get(keyRef);
-          if (!snap.exists) {
-            throw new Error("Invalid key: Key not found.");
-          }
-
-          const k = snap.data();
-          if (k.status === "DISABLED") {
-            throw new Error("This key is disabled.");
-          }
-          if (k.status === "EXPIRED") {
-            throw new Error("This key has expired.");
-          }
-          if (k.status !== "UNUSED" || k.activatedAt !== null) {
-            throw new Error("This key has already been used.");
-          }
-
-          const nowTs = firebase.firestore.Timestamp.now();
-          const durMs = Number(k.durationMs) || durationToMs(k.durationVal, k.durationUnit);
-          expMs = nowTs.toMillis() + durMs;
-          label = k.label || "9X MIG";
-          const expTs = firebase.firestore.Timestamp.fromMillis(expMs);
-
-          tx.update(keyRef, {
-            status: "ACTIVE",
-            activatedAt: nowTs,
-            expiresAt: expTs,
-            activatedBy: currentUid,
-            deviceTag: getDeviceTag()
-          });
-
-          tx.set(db.collection("user_sessions").doc(currentUid), {
-            uid: currentUid,
-            keyCode: rawKey,
-            label: label,
-            status: "ACTIVE",
-            activatedAt: nowTs,
-            expiresAt: expTs,
-            deviceTag: getDeviceTag()
-          });
+        const bodyParams = new URLSearchParams({
+          game: "9X MIG",
+          user_key: rawKey,
+          serial: serial
         });
+
+        const apiResp = await fetch(CONNECT_API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+          },
+          body: bodyParams.toString()
+        });
+
+        const json = await apiResp.json();
+        if (!json || json.status !== true) {
+          throw new Error((json && json.reason) || "Key verification failed");
+        }
+
+        const dataObj = json.data || {};
+        const durationMs = parseDurationMs(dataObj);
+        const label = dataObj.modname || "9X MIG";
+        const nowTs = firebase.firestore.Timestamp.now();
+        const expMs = nowTs.toMillis() + durationMs;
+        const expTs = firebase.firestore.Timestamp.fromMillis(expMs);
+
+        await db.collection("keys").doc(rawKey).set({
+          keyCode: rawKey,
+          label: label,
+          status: "ACTIVE",
+          activatedAt: nowTs,
+          expiresAt: expTs,
+          activatedBy: currentUid,
+          deviceSerial: serial
+        }, { merge: true });
+
+        await db.collection("user_sessions").doc(currentUid).set({
+          uid: currentUid,
+          keyCode: rawKey,
+          label: label,
+          status: "ACTIVE",
+          activatedAt: nowTs,
+          expiresAt: expTs,
+          deviceSerial: serial
+        }, { merge: true });
 
         startCountdownUI(rawKey, label, expMs);
         setMsg("Login Successful! Timer started for " + rawKey, "");
